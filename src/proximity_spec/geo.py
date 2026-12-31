@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from proximity_warn.types import LatLon
+from proximity_spec.types import LatLon
 
 EARTH_M = 6_371_000.0
 GEOHASH_BASE32 = "0123456789bcdefghjkmnpqrstuvwxyz"
@@ -98,7 +98,6 @@ def neighbors(cell: str) -> tuple[str, ...]:
             lat = min(89.999, max(-89.999, lat_c + dlat * lat_span))
             lon = ((lon_c + dlon * lon_span + 180) % 360) - 180
             found.append(encode_geohash(LatLon(lat, lon), precision))
-    # preserve order, unique
     seen: set[str] = set()
     ordered: list[str] = []
     for item in found:

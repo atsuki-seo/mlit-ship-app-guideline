@@ -9,9 +9,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from proximity_warn.geo import distance_m, encode_geohash, heading_deg, neighbors, offset_m
-from proximity_warn.sim import SimInput, simulate
-from proximity_warn.types import LatLon
+from proximity_spec.geo import distance_m, encode_geohash, heading_deg, neighbors, offset_m
+from proximity_spec.sim import SimInput, simulate
+from proximity_spec.types import LatLon
 
 TOKYO = LatLon(35.45, 139.75)
 
@@ -89,7 +89,6 @@ def experiment_stale_clock() -> dict:
 def experiment_tick() -> dict:
     results = {}
     for tick in (3, 1, 0.5):
-        # simulate() uses int tick; handle 0.5 by doubling seconds units
         if tick == 0.5:
             inp = SimInput(vessels=10, neighbors_avg=4, cells=3, seconds=60, tick_s=1, send_period_s=6)
             raw = simulate(inp)

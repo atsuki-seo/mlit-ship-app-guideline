@@ -1,4 +1,4 @@
-from proximity_warn.sim import SimInput, simulate
+from proximity_spec.sim import SimInput, simulate
 
 
 def test_same_input_same_counts():
@@ -6,4 +6,4 @@ def test_same_input_same_counts():
     a = simulate(inp)
     b = simulate(inp)
     assert a == b
-    assert a.messages == 100 * 11  # t=0,3,...,30
+    assert a.messages == 100 * 11

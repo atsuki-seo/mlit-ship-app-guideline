@@ -1,7 +1,7 @@
 from proximity_warn.scenarios import SCENARIOS
-from proximity_warn.types import BrokenFlags
+from proximity_spec.types import BrokenFlags
 from proximity_warn.scenarios import make_pair, fix_at, TOKYO
-from proximity_warn.types import Trust
+from proximity_spec.types import Trust
 
 
 def test_guideline_scenarios_pass_on_memory_relay():

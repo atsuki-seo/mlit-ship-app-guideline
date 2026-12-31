@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from proximity_warn.adapters.memory import MemoryRelay
-from proximity_warn.scenarios import TOKYO, fix_at, make_pair
-from proximity_warn.types import OwnLink
+from proximity_spec.scenarios import TOKYO, fix_at, make_pair
+from proximity_spec.types import OwnLink
 
 
 @dataclass(frozen=True)

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from proximity_warn.types import AdminObservation, PublicPresence
+from proximity_spec.types import AdminObservation, PublicPresence
 
 
 class MemoryRelay:

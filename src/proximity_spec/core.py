@@ -5,8 +5,8 @@ from dataclasses import dataclass, field
 
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 
-from proximity_warn.clock import Clock
-from proximity_warn.crypto import (
+from proximity_spec.clock import Clock
+from proximity_spec.crypto import (
     decrypt_payload,
     encrypt_payload,
     generate_identity,
@@ -14,9 +14,9 @@ from proximity_warn.crypto import (
     unwrap_key,
     wrap_key,
 )
-from proximity_warn.geo import distance_m, encode_geohash, heading_deg, neighbors
-from proximity_warn.ports import RelayPort
-from proximity_warn.types import (
+from proximity_spec.geo import distance_m, encode_geohash, heading_deg, neighbors
+from proximity_spec.ports import PositionSource, RelayPort
+from proximity_spec.types import (
     BrokenFlags,
     Fix,
     OwnLink,
@@ -33,7 +33,7 @@ DISPLAY_M = 1000.0
 SEND_PERIOD_S = 3
 STALE_S = 9
 FAIL_LIMIT = 3
-VAULT_KEEP_S = 183 * 24 * 3600  # 6 months as 183 days
+VAULT_KEEP_S = 183 * 24 * 3600
 SLOW_KN = 1.0
 
 
@@ -54,7 +54,7 @@ class VesselCore:
     flags: BrokenFlags = field(default_factory=BrokenFlags)
     subscribe_neighbors: bool = True
     heading_from_payload: bool = True
-    stale_clock: str = "received"  # acquired | received
+    stale_clock: str = "received"
     private_key: X25519PrivateKey = field(init=False)
     public_key: bytes = field(init=False)
     last_fix: Fix | None = None
@@ -85,8 +85,16 @@ class VesselCore:
             if record.held or now - record.recorded_at < VAULT_KEEP_S
         ]
 
-    def tick(self, fix: Fix | None, send_ok: bool = True, recv_ok: bool = True) -> OwnView:
+    def tick(
+        self,
+        fix: Fix | None,
+        send_ok: bool = True,
+        recv_ok: bool = True,
+        source: PositionSource | None = None,
+    ) -> OwnView:
         now = self.clock.now()
+        if fix is None and source is not None:
+            fix = source.latest()
         if fix is not None:
             self.last_fix = fix
         if self.flags.stop_send:
@@ -205,7 +213,7 @@ class VesselCore:
                 payload = json.loads(decrypt_payload(content_key, presence.ciphertext))
             except Exception:
                 continue
-            from proximity_warn.types import LatLon
+            from proximity_spec.types import LatLon
 
             position = LatLon(payload["lat"], payload["lon"])
             heading = payload.get("heading_deg")

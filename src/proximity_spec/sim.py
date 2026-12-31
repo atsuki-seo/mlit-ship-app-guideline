@@ -37,7 +37,6 @@ def simulate(inp: SimInput) -> SimResult:
         t += inp.tick_s
     messages = inp.vessels * sends_per_vessel
     subscribe_cells = inp.vessels * inp.subscribe_cells
-    # each send is read by average neighbors
     reads = messages * inp.neighbors_avg
     wraps = messages * max(1, inp.neighbors_avg)
     return SimResult(

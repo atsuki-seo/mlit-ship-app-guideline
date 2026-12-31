@@ -79,7 +79,7 @@ echo "== experiments =="
 
 echo "== simulation repeat =="
 "$PY" - <<'PY' | tee artifacts/sim.txt
-from proximity_warn.sim import SimInput, simulate
+from proximity_spec.sim import SimInput, simulate
 inp = SimInput(vessels=10000, neighbors_avg=10, cells=200, seconds=30, tick_s=1)
 a = simulate(inp)
 b = simulate(inp)

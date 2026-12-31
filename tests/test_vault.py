@@ -1,8 +1,8 @@
-from proximity_warn.clock import FakeClock
-from proximity_warn.core import VAULT_KEEP_S, VesselCore
+from proximity_spec.clock import FakeClock
+from proximity_spec.core import VAULT_KEEP_S, VesselCore
 from proximity_warn.adapters.memory import MemoryRelay
 from proximity_warn.scenarios import TOKYO, fix_at
-from proximity_warn.types import VesselSecrets
+from proximity_spec.types import VesselSecrets
 
 
 def test_vault_expires_unless_held():

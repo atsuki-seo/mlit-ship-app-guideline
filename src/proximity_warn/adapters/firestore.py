@@ -4,7 +4,7 @@ import os
 
 from google.cloud import firestore
 
-from proximity_warn.types import AdminObservation, PublicPresence
+from proximity_spec.types import AdminObservation, PublicPresence
 
 
 def _to_doc(presence: PublicPresence) -> dict:

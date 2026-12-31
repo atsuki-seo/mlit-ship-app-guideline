@@ -22,7 +22,7 @@ REQUIRED = [
     "spec/proximity-warning.md",
     "formal/Proximity.tla",
     "formal/wrap.pv",
-    "src/proximity_warn/core.py",
+    "src/proximity_spec/core.py",
     "tests/test_conformance.py",
     "scripts/verify.sh",
     "docs/experiments.md",
