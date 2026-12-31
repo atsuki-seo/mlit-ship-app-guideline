@@ -1,6 +1,6 @@
-<h1 align="center">船舶スマートフォンアプリ指針の仕様リポジトリ</h1>
+<h1 align="center">スマートフォンを活用した小型船舶の事故防止アプリ 実装仕様</h1>
 
-<p align="center">国土交通省海事局ガイドラインの非公式 Living Standard である。現状定義しているのは判定方法Aの <a href="spec/proximity-warning.md">他船接近警告 Profile</a> である。</p>
+<p align="center"><a href="https://www.mlit.go.jp/common/001176064.pdf">小型船舶の事故防止アプリ向けのガイドライン（出典：国土交通省）</a>を実装仕様として具体化するためのリポジトリ</p>
 
 <div align="center">
 
@@ -32,7 +32,5 @@
 
 このリポジトリは国土交通省の公式仕様ではない。出典は国土交通省海事局「船舶におけるスマートフォンアプリ活用のためのガイドライン」平成29年3月である。次の掲載ページと PDF は国土交通省ウェブサイトへのリンクである。
 
-- 掲載ページ: [https://www.mlit.go.jp/maritime/maritime_tk6_000019.html](https://www.mlit.go.jp/maritime/maritime_tk6_000019.html)
-- PDF: [https://www.mlit.go.jp/common/001176064.pdf](https://www.mlit.go.jp/common/001176064.pdf)
-
-上部の図は、同梱 PDF の「２．スマートフォンアプリに期待される機能」から抜き出したものである。
+- 掲載ページ: https://www.mlit.go.jp/maritime/maritime_tk6_000019.html
+- PDF: https://www.mlit.go.jp/common/001176064.pdf
