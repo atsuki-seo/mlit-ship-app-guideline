@@ -24,7 +24,7 @@
 
 ## Assumptions
 
-中継は Firebase と GCP を使う。このリポジトリの Python 参照実装と Firestore エミュレータは、その前提を検証するためのものである。ガイドライン PDF は informative な出典である。実装に必要な要求は [他船接近警告 Profile](spec/proximity-warning.md) だけで読める。
+データ配信は Firebase と GCP を使う前提としている。このリポジトリの Python 参照実装と Firestore エミュレータは、その前提を検証するためのものである。
 
 ## Spec
 
@@ -36,8 +36,8 @@
 
 公開文書と検証用コードの置き場は次のとおりである。
 
-- `citations/` はガイドライン PDF、条項索引、現行 Profile が使う抜き出し、図を置く。
-- `spec/` は他船接近警告 Profile、条項追跡、導出要求を置く。
+- `citations/` はガイドライン PDF、条項索引、現行 Profile が使う抜き出し。
+- `spec/` は定義している仕様を置く。
 - `docs/` は実験記録と好みの記録を置く。
 - `formal/` は TLA+ と ProVerif の形式仕様を置く。
 - `src/` は実行可能仕様 `proximity_spec/` と参照実装 `proximity_warn/` を置く。
