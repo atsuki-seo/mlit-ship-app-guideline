@@ -106,7 +106,7 @@ TRACE = [
         "kind": "direct",
         "profile": "proximity-warning",
         "spec_anchor": "データ",
-        "requirement": "⑦の ID は航海仮名とする",
+        "requirement": "識別子欄は航海仮名とする",
         "tests": ["payload_fields"],
         "tla": [],
         "proverif": ["attacker(vessel)"],

@@ -18,11 +18,31 @@
 
 </div>
 
+## Audience
+
+このリポジトリの読者は、ガイドライン PDF を読んだ実装者である。
+
+## Assumptions
+
+中継は Firebase と GCP を使う。このリポジトリの Python 参照実装と Firestore エミュレータは、その前提を検証するためのものである。ガイドライン PDF は informative な出典である。実装に必要な要求は [他船接近警告 Profile](spec/proximity-warning.md) だけで読める。
+
 ## Spec
 
 現状定義している仕様は以下の通りである。
 
 - [他船接近警告 Profile](spec/proximity-warning.md)
+
+## Repository
+
+公開文書と検証用コードの置き場は次のとおりである。
+
+- `citations/` はガイドライン PDF、条項索引、現行 Profile が使う抜き出し、図を置く。
+- `spec/` は他船接近警告 Profile、条項追跡、導出要求を置く。
+- `docs/` は実験記録と好みの記録を置く。
+- `formal/` は TLA+ と ProVerif の形式仕様を置く。
+- `src/` は実行可能仕様 `proximity_spec/` と参照実装 `proximity_warn/` を置く。
+- `tests/` は Profile の適合試験を置く。
+- `scripts/` は台帳生成、リポジトリ検査、検証を置く。
 
 ## License
 

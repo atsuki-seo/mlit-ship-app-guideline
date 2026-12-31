@@ -38,16 +38,24 @@ REQUIRED = [
     "scripts/check_ledger.py",
     "docs/experiments.md",
     "docs/open-preferences.md",
-    "docs/out-of-conformance.md",
 ]
 
 GUIDELINE_SHA256 = "3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf"
 
 README_HEADINGS = [
+    "## Audience",
+    "## Assumptions",
     "## Spec",
+    "## Repository",
     "## License",
     "## Attribution",
 ]
+
+PROGRESS_NOTES = (
+    "未仕様の条項は未仕様のまま残す",
+    "他機能の Profile はまだ書いていない",
+    "この Profile がまだ書かないものは画面",
+)
 README_FORBIDDEN_HEADINGS = [
     "## Scope",
     "## Quick Start",
@@ -132,24 +140,37 @@ def main() -> None:
     for heading in README_FORBIDDEN_HEADINGS:
         if heading in readme:
             fail("README still has heading: " + heading)
-    if "Living Standard" not in readme:
-        fail("README missing Living Standard")
-    if "非公式" not in readme:
-        fail("README missing unofficial Living Standard")
-    if "判定方法A" not in readme or "他船接近警告 Profile" not in readme:
+    if "判定方法A" in readme:
+        fail("README still names judgment method A")
+    if "他船接近警告 Profile" not in readme:
         fail("README missing current Profile")
+    for heading in ("## Audience", "## Assumptions", "## Repository"):
+        if heading not in readme:
+            fail("README missing heading: " + heading)
+    if "Firebase" not in readme or "GCP" not in readme:
+        fail("README Assumptions missing Firebase and GCP relay")
+    for folder in (
+        "citations/",
+        "spec/",
+        "docs/",
+        "formal/",
+        "src/",
+        "tests/",
+        "scripts/",
+    ):
+        if folder not in readme:
+            fail("README Repository missing folder: " + folder)
+    for note in PROGRESS_NOTES:
+        if note in readme:
+            fail("README still has progress notes")
     if "現状定義している" not in readme:
         fail("README missing currently defined wording")
     if "規範" in readme:
         fail("README still uses normative jargon")
     abstract = readme.split("## Spec", 1)[0]
-    if "](spec/proximity-warning.md)" not in abstract and 'href="spec/proximity-warning.md"' not in abstract:
-        fail("README abstract missing Profile link")
-    if "他船接近警告 Profile" not in abstract:
-        fail("README abstract missing Profile name")
     if "正本は" in abstract or "加工していない" in abstract:
         fail("README abstract still explains the PDF source")
-    spec_section = readme.split("## Spec", 1)[1].split("## License", 1)[0]
+    spec_section = readme.split("## Spec", 1)[1].split("## Repository", 1)[0]
     if "現状定義している仕様は以下の通りである。" not in spec_section:
         fail("README Spec missing currently defined lead")
     if "](spec/proximity-warning.md)" not in spec_section:
@@ -218,8 +239,6 @@ def main() -> None:
         "その他情報提供",
         "緊急連絡",
         "](spec/proximity-warning.md)",
-        'href="spec/proximity-warning.md"',
-        ">他船接近警告 Profile</a>",
         "現状定義している仕様は以下の通りである。",
     ):
         if needle not in readme:
@@ -239,8 +258,31 @@ def main() -> None:
         figure = ROOT / "citations/figures" / name
         if figure.stat().st_size < 10000:
             fail("extracted figure is too small: " + name)
-    if "未仕様" not in spec:
-        fail("profile missing unspecified allowance")
+    if "判定方法A" in spec:
+        fail("profile still names judgment method A")
+    if "一定距離" not in spec or "500 m" not in spec:
+        fail("profile opening missing distance warning and 500 m")
+    for note in PROGRESS_NOTES:
+        if note in spec:
+            fail("profile still has progress notes")
+    public_docs = [
+        ROOT / "README.md",
+        ROOT / "spec/proximity-warning.md",
+        ROOT / "spec/trace.md",
+        ROOT / "spec/decisions.md",
+        ROOT / "docs/experiments.md",
+        ROOT / "docs/open-preferences.md",
+        ROOT / "scripts/build_trace.py",
+    ]
+    for path in public_docs:
+        text = path.read_text()
+        for note in PROGRESS_NOTES:
+            if note in text:
+                fail(str(path.relative_to(ROOT)) + " still has progress notes")
+    if (ROOT / "docs/out-of-conformance.md").is_file():
+        fail("docs/out-of-conformance.md is still present")
+    if "docs/out-of-conformance.md" in spec:
+        fail("profile still points to deleted out-of-conformance doc")
     for marker in PROFILE_MARKERS:
         if marker not in spec:
             fail("profile missing marker: " + marker)

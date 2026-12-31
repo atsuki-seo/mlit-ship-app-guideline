@@ -1,7 +1,7 @@
-# 判定方法Aの追跡
+# 他船接近警告の追跡
 
 この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。
-未仕様の条項は未仕様のまま残す。導出要求はガイドラインが数値や手順を書いていない項目である。
+導出要求はガイドラインが数値や手順を書いていない項目である。
 
 ## 条項から仕様
 
@@ -17,7 +17,7 @@
 | `prox-5-gps-ok` | direct | proximity-warning | 既決制約 | GPS 誤差 20 m は仮定 | なし |
 | `prox-6-period-3s` | direct | proximity-warning | 端末の周期 | 送信間隔は 3 秒以下 | send_period |
 | `prox-7-must-fields` | direct | proximity-warning | データ | ID、緯度経度、取得時刻、速さと向きを運ぶ | payload_fields |
-| `prox-7-id` | direct | proximity-warning | データ | ⑦の ID は航海仮名とする | payload_fields |
+| `prox-7-id` | direct | proximity-warning | データ | 識別子欄は航海仮名とする | payload_fields |
 | `prox-7-latlon` | direct | proximity-warning | データ | 緯度経度を暗号文で運ぶ | payload_fields, admin_cannot_read |
 | `prox-7-acquired-at` | direct | proximity-warning | データ | 取得時刻は暗号文に残す | payload_fields |
 | `prox-7-speed-heading` | direct | proximity-warning | データ | 速さと向きを暗号文に載せる | payload_fields, display_1000 |
@@ -55,7 +55,7 @@
 
 ## 未仕様
 
-未仕様の条項は 55 件である。仕様はまだ書いていない。
+未仕様の条項は 55 件である。
 
 | 条項 | 仕様の状態 |
 | --- | --- |

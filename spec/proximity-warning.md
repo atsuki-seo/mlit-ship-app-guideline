@@ -1,16 +1,14 @@
 # 他船接近警告 Profile
 
-この文書は判定方法Aによる他船接近警告の規範 Profile である。読者はここから実装できる。ガイドライン本文の引用は Informative であり、`citations/mlit-guideline.pdf` が正本、`citations/clauses.md` が全条項の索引、`citations/guideline.md` がこの Profile が使う条項の抜き出しである。引用と、このリポジトリの解釈は混ぜない。
+この Profile は、他船が一定距離以内に近づいた場合に警告する。他船が 500 m 以内に近づいた場合に警告する。
+
+この文書は他船接近警告の規範 Profile である。読者はここから実装できる。ガイドライン本文の引用は Informative であり、`citations/mlit-guideline.pdf` が正本、`citations/clauses.md` が全条項の索引、`citations/guideline.md` がこの Profile が使う条項の抜き出しである。引用と、このリポジトリの解釈は混ぜない。
 
 地位は規範である。形式仕様は `formal/`、実行可能仕様は `src/proximity_spec/`、参照実装は `src/proximity_warn/`、この Profile の適合試験は `tests/` にある。条項との対応は `spec/trace.md` にある。導出要求は `spec/decisions.md` にある。
 
-未仕様の条項は未仕様のまま残す。他機能の Profile はまだ書いていない。
-
 ## 範囲
 
-対象は判定方法Aによる他船接近警告の判定、通信、途絶、秘匿、蓄積である。
-
-この Profile がまだ書かないものは画面、音、振動、本番 Firestore、判定方法B、AIS である。扱いは `docs/out-of-conformance.md` にある。
+対象は、他船が一定距離以内に近づいた場合に警告する判定、通信、途絶、秘匿、蓄積である。
 
 ## 役割
 
@@ -43,7 +41,7 @@
 
 | 仮定 | 内容 |
 | --- | --- |
-| GPS誤差 | 海上のスマートフォン GPS 誤差は概ね 20 m。引用は⑤ |
+| GPS誤差 | 海上のスマートフォン GPS 誤差は概ね 20 m。条項は `prox-5-gps-error` |
 | 理想暗号 | 鍵が無い相手は暗号文から平文を得られない |
 | ハードウェア鍵 | 秘密鍵は端末外に出ない |
 | 解析SDK | 位置を解析SDKへ送らない |
@@ -63,7 +61,7 @@
 - `vessel_name`
 - `registration`
 
-⑦の ID は、この仕様では航海仮名 `pseudonym` とする。船名と登録番号は暗号文の中に置く。
+ガイドラインの識別子欄は、この仕様では航海仮名 `pseudonym` とする。船名と登録番号は暗号文の中に置く。
 
 中継の公開文書は次の欄だけを持つ。
 
@@ -159,7 +157,7 @@
 
 警告は、表示でき、距離が 500 m 以下で、信頼が `trusted` で、自船が `lost` でないとき真である。どれか一隻でも警告なら、自船の警告は有効である。
 
-警告停止は警告音を止める操作の代わりである。停止後も、危険が続く間は警告有効と他船表示を残す。音、振動、画面、赤色表示は対象外である。
+警告停止は警告音を止める操作の代わりである。停止後も、危険が続く間は警告有効と他船表示を残す。
 
 ## 蓄積
 
@@ -215,18 +213,18 @@
 
 条項 ID との双方向の対応は `spec/trace.md` にある。直接の対応と導出要求を分ける。
 
-| 条項 | 引用 | この Profile の要求 | 適合試験 | TLA+ | ProVerif |
-| --- | --- | --- | --- | --- | --- |
-| `prox-1a-warn-500` | ①A | 500 m 以内で警告 | `warn_at_500`, `no_warn_beyond_500` | `WarnWhenClose` | 判定は端末 |
-| `prox-3-display-1000` | ③ | 1000 m 以内を表示し、向きを付ける | `display_1000`, `display_across_cell` | `CellClean` | 表示は端末 |
-| `prox-4-mute-keeps-display` | ④ | 停止後も危険中は表示を残す。音と振動は未仕様 | `mute_keeps_display` | なし | なし |
-| `prox-5-gps-error` | ⑤ | GPS 誤差 20 m は仮定 | 仮定 | 仮定 | 仮定 |
-| `prox-6-period-3s` | ⑥ | 送信間隔は 3 秒以下 | `send_period` | `MustSend` | なし |
-| `prox-7-must-fields` | ⑦ | ID、緯度経度、取得時刻、速さと向きを運ぶ。平文は中継に置かない | `payload_fields`, `admin_cannot_read` | `NoPlaintext`, `KeyAligned` | `attacker(latlon)`, `attacker(vessel)` |
-| `prox-8a-show-outage` | ⑧A | 3 回または 9 秒で途絶とし、他船を隠すか信頼できないと示す | `own_outage` | 自船途絶は適合試験 | なし |
-| `prox-8b-peer-stale` | ⑧B | 9 秒未更新は信頼しない | `peer_stale` | `StaleMeansUntrusted` | なし |
-| `iss-5-store-desirable` | データの蓄積 | 導出。暗号文を 183 日残す。保全した航海は残す | `tests/test_vault.py` | なし | なし |
-| `iss-2-personal-def`, `iss-3-terms-f` | 個人情報保護、利用規約 F | 導出。管理者観測に緯度経度と船名を出さない | `admin_cannot_read` | `AdminBlind`, `AdminSeesOnlyCoarse` | `attacker(latlon)`, `attacker(vessel)` |
+| 条項 | この Profile の要求 | 適合試験 | TLA+ | ProVerif |
+| --- | --- | --- | --- | --- |
+| `prox-1a-warn-500` | 500 m 以内で警告 | `warn_at_500`, `no_warn_beyond_500` | `WarnWhenClose` | 判定は端末 |
+| `prox-3-display-1000` | 1000 m 以内を表示し、向きを付ける | `display_1000`, `display_across_cell` | `CellClean` | 表示は端末 |
+| `prox-4-mute-keeps-display` | 停止後も危険中は表示を残す | `mute_keeps_display` | なし | なし |
+| `prox-5-gps-error` | GPS 誤差 20 m は仮定 | 仮定 | 仮定 | 仮定 |
+| `prox-6-period-3s` | 送信間隔は 3 秒以下 | `send_period` | `MustSend` | なし |
+| `prox-7-must-fields` | ID、緯度経度、取得時刻、速さと向きを運ぶ。平文は中継に置かない | `payload_fields`, `admin_cannot_read` | `NoPlaintext`, `KeyAligned` | `attacker(latlon)`, `attacker(vessel)` |
+| `prox-8a-show-outage` | 3 回または 9 秒で途絶とし、他船を隠すか信頼できないと示す | `own_outage` | 自船途絶は適合試験 | なし |
+| `prox-8b-peer-stale` | 9 秒未更新は信頼しない | `peer_stale` | `StaleMeansUntrusted` | なし |
+| `iss-5-store-desirable` | 導出。暗号文を 183 日残す。保全した航海は残す | `tests/test_vault.py` | なし | なし |
+| `iss-2-personal-def`, `iss-3-terms-f` | 導出。管理者観測に緯度経度と船名を出さない | `admin_cannot_read` | `AdminBlind`, `AdminSeesOnlyCoarse` | `attacker(latlon)`, `attacker(vessel)` |
 
 粗いセルと更新時刻は管理者に見えてよい。
 

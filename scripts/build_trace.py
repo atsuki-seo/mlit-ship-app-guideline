@@ -33,7 +33,7 @@ def main() -> None:
         if row["spec_status"] in {"covered", "partial"} and row["id"] not in traced:
             fail("covered clause missing from trace: " + row["id"])
         if row["spec_status"] in {"unspecified", "informative"} and row["id"] in traced:
-            fail("unspecified or informative clause appears in Method A trace: " + row["id"])
+            fail("unspecified or informative clause appears in proximity-warning trace: " + row["id"])
 
     reverse = []
     for clause in CLAUSES:
@@ -58,10 +58,10 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
     lines = [
-        "# 判定方法Aの追跡",
+        "# 他船接近警告の追跡",
         "",
         "この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。",
-        "未仕様の条項は未仕様のまま残す。導出要求はガイドラインが数値や手順を書いていない項目である。",
+        "導出要求はガイドラインが数値や手順を書いていない項目である。",
         "",
         "## 条項から仕様",
         "",
@@ -91,7 +91,7 @@ def main() -> None:
             "",
             "## 未仕様",
             "",
-            f"未仕様の条項は {payload['unspecified_count']} 件である。仕様はまだ書いていない。",
+            f"未仕様の条項は {payload['unspecified_count']} 件である。",
             "",
             "| 条項 | 仕様の状態 |",
             "| --- | --- |",
