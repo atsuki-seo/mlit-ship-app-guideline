@@ -12,3 +12,5 @@
 | Firestore 本番接続 | 今はしない | エミュレータでアダプタ契約を確認できる |
 | リポジトリ名の最終文字列 | `mlit-ship-app-guideline` | 指針全体を指す短い名前にし、先頭に `mlit-` を付ける |
 | GitHub 説明の言い回し | 国土交通省ガイドラインを実装向けの仕様にする | ガイドラインを実装向けの仕様にする、という役割を書く |
+| Spec 節に citations/ や docs/ へのリンクを足してよいか | OPEN | 選択肢: Spec は Profile リンクのみのままにする; Spec 節に citation と docs へのリンクを足す。観測: Spec リンクでも同じファイルは 1 段で届き、README は 57 行から 64 行に増え、現行の門は落ちた |
+| README に scripts/verify.sh などの検証手順を書いてよいか | OPEN | 選択肢: README に verify コマンドを書かない; README に scripts/verify.sh を書くかリンクする。観測: README リンクで scripts/verify.sh は 1 段で届き、現行の門は落ち、その案だけ条項索引と未仕様に届かなかった。Repository の試験リンクだけで両方の適合試験ファイルは verify.sh を名指しせず 1 段で届く |

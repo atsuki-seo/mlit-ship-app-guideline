@@ -20,6 +20,12 @@ PROFILE_TITLES = {
 }
 
 
+def format_test(name: str) -> str:
+    if "/" in name:
+        return f"[{name}](../{name})"
+    return name
+
+
 def fail(message: str) -> None:
     print(message, file=sys.stderr)
     raise SystemExit(1)
@@ -66,7 +72,7 @@ def main() -> None:
     lines = [
         "# 条項追跡",
         "",
-        "この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。",
+        "この文書は規範 Profile と条項台帳の対応である。引用本文は [条項索引](../citations/clauses.md) にある。",
         "導出要求はガイドラインが数値や手順を書いていない項目である。",
         "",
     ]
@@ -82,7 +88,7 @@ def main() -> None:
             ]
         )
         for row in rows:
-            tests = ", ".join(row["tests"]) if row["tests"] else "なし"
+            tests = ", ".join(format_test(name) for name in row["tests"]) if row["tests"] else "なし"
             lines.append(
                 f"| `{row['clause_id']}` | {row['kind']} | {row['profile']} | {row['spec_anchor']} | {row['requirement']} | {tests} |"
             )

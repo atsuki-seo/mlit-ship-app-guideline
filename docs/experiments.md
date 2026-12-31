@@ -59,3 +59,22 @@ Profile を `spec/proximity-warning.md` に置く案と `spec/profiles/proximity
 重心距離では、西端 500 m の矩形の重心は 540 m になり、500 m 境界で警告しなかった。距離は境界まで測る。
 
 先読み覆域 500 m では、東へ 50 m 刻みで 2500 m まで 51 点を見ると、取りこぼし 50 件だった。覆域 3000 m では取りこぼし 0 件だった。途絶表示の省略は、自船と 500 m 見通しが先読み覆域に残るときに限る。
+
+## README リンク導線
+
+試作複製で `scripts/measure_layout.py` と `scripts/check_repo.py` を回し、README から実装者が条項索引、引用、PDF、追跡、試験へ辿る段数を測った。段数は指定ファイルへの Markdown リンクを辿った数である。
+
+測定値: ベースライン README は 57 行、見出し 6、Markdown リンク 4。Profile 読みは 1 段。条項索引、抜き出し、同梱 PDF、spec/trace.md、tests、scripts/verify.sh には届かなかった。
+
+測定値: 旧 measure_layout の未仕様段数は本文の語一致だった。危険海域 Profile が未仕様という語を書かなくなったあとは null になった。測定は指定ファイルへの hop に切り替えた。
+
+測定値: Repository にファイルリンクを足した案は、行数と見出しは 57 と 6 のまま、Markdown リンク 13、`CHECK_REPO_OK`。条項索引、抜き出し、PDF、trace.md、両試験ファイルはいずれも 1 段。scripts/verify.sh は依然届かない。
+
+測定値: Spec 節に citation と docs リンクを足した案は、それらのファイルも 1 段、64 行、`check_repo` は README Spec が citation や references を列挙しているとして失敗した。
+
+測定値: README から scripts/verify.sh へリンクした案は verify.sh が 1 段、61 行、見出し 7、`check_repo` は README が Quick Start 手順を含むとして失敗した。他の到達先はその案では届かなかった。
+
+測定値: Profile 内のパスがバッククォートだけの案では、Profile から citations、trace、decisions、experiments、tests には届かなかった。Profile を Markdown リンクにしたあとはそれらが 1 段。README の段数は変わらなかった。
+
+採用案は Repository のファイルリンクと Profile の Markdown リンクの組み合わせである。Spec 節を Profile のみに保つことと、README に verify 手順を書かないことは、どちらも未決の好みのまま残す。
+

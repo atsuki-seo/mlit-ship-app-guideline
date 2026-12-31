@@ -198,6 +198,20 @@ def main() -> None:
         fail("README Spec still lists citations or references")
     if "scripts/verify.sh" in readme or "FIRESTORE_EMULATOR_HOST" in readme:
         fail("README still has Quick Start how-to")
+    for target in (
+        "citations/mlit-guideline.pdf",
+        "citations/clauses.md",
+        "citations/guideline.md",
+        "spec/trace.md",
+        "spec/decisions.md",
+        "docs/experiments.md",
+        "docs/open-preferences.md",
+        "tests/test_conformance.py",
+        "tests/test_hazard_scenarios.py",
+    ):
+        if ("](" + target + ")") not in readme:
+            fail("README missing repository link target: " + target)
+
     spec = (ROOT / "spec/proximity-warning.md").read_text()
     citations = (ROOT / "citations/guideline.md").read_text()
     clauses_md = (ROOT / "citations/clauses.md").read_text()
@@ -325,6 +339,23 @@ def main() -> None:
             fail("hazard spec missing scenario: " + name)
     if "src/proximity_spec/hazard.py" not in hazard:
         fail("hazard profile does not name executable spec path")
+    for profile_path, profile_text in (
+        ("spec/proximity-warning.md", spec),
+        ("spec/hazard-area-warning.md", hazard),
+    ):
+        for needle in (
+            "](../citations/clauses.md)",
+            "](../citations/guideline.md)",
+            "](../citations/mlit-guideline.pdf)",
+            "](trace.md)",
+            "](decisions.md)",
+        ):
+            if needle not in profile_text:
+                fail(profile_path + " missing navigation link: " + needle)
+    trace = (ROOT / "spec/trace.md").read_text()
+    if "](../citations/clauses.md)" not in trace:
+        fail("trace.md missing clause index link")
+
     prefs = (ROOT / "docs/open-preferences.md").read_text()
     for item, value in DECIDED:
         if item not in prefs or value not in prefs:

@@ -2,9 +2,9 @@
 
 この Profile は、他船が一定距離以内に近づいた場合に警告する。他船が 500 m 以内に近づいた場合に警告する。
 
-この文書は他船接近警告の規範 Profile である。読者はここから実装できる。ガイドライン本文の引用は Informative であり、`citations/mlit-guideline.pdf` が正本、`citations/clauses.md` が全条項の索引、`citations/guideline.md` がこの Profile が使う条項の抜き出しである。引用と、このリポジトリの解釈は混ぜない。
+この文書は他船接近警告の規範 Profile である。読者はここから実装できる。ガイドライン本文の引用は Informative であり、[同梱 PDF](../citations/mlit-guideline.pdf) が正本、[条項索引](../citations/clauses.md) が全条項の索引、[抜き出し](../citations/guideline.md) がこの Profile が使う条項の抜き出しである。引用と、このリポジトリの解釈は混ぜない。
 
-地位は規範である。形式仕様は `formal/`、実行可能仕様は `src/proximity_spec/`、参照実装は `src/proximity_warn/`、この Profile の適合試験は `tests/` にある。条項との対応は `spec/trace.md` にある。導出要求は `spec/decisions.md` にある。
+地位は規範である。形式仕様は [formal/](../formal/)、実行可能仕様は [src/proximity_spec/](../src/proximity_spec/)、参照実装は [src/proximity_warn/](../src/proximity_warn/)、この Profile の適合試験は [tests/](../tests/) にある。条項との対応は [条項追跡](trace.md) にある。導出要求は [導出要求](decisions.md) にある。
 
 ## 範囲
 
@@ -19,7 +19,7 @@
 
 ## 既決制約
 
-数値と選択は次のとおり固定する。実験で選んだ理由は `docs/experiments.md` にある。
+数値と選択は次のとおり固定する。実験で選んだ理由は [実験記録](../docs/experiments.md) にある。
 
 | 名前 | 値 | 意味 |
 | --- | --- | --- |
@@ -169,7 +169,7 @@
 
 ## 適合
 
-適合試験は `src/proximity_spec/scenarios.py` の `SCENARIOS` である。各シナリオは中継を受け取り、真偽を返す。参照実装の試験は `src/proximity_warn/scenarios.py` がメモリ中継を既定にする。
+適合試験は [src/proximity_spec/scenarios.py](../src/proximity_spec/scenarios.py) の `SCENARIOS` である。各シナリオは中継を受け取り、真偽を返す。参照実装の試験は [src/proximity_warn/scenarios.py](../src/proximity_warn/scenarios.py) がメモリ中継を既定にする。
 
 メモリ中継と Firestore エミュレータで、同じシナリオが同じ合否になること。どちらも真であること。
 
@@ -195,23 +195,23 @@
 
 形式仕様の壊した変種も失敗しなければならない。
 
-- `formal/ProximityPlain.cfg` は `NoPlaintext` を破る
-- `formal/ProximityStop.cfg` は `MustSend` を破る
-- `formal/ProximityStale.cfg` は `StaleMeansUntrusted` を破る
-- `formal/ProximityAdmin.cfg` は `AdminBlind` を破る
-- `formal/wrap_broken.pv` は `not attacker(latlon[])` が偽
-- `formal/pseudonym_broken.pv` は `not attacker(vessel[])` が偽
+- [formal/ProximityPlain.cfg](../formal/ProximityPlain.cfg) は `NoPlaintext` を破る
+- [formal/ProximityStop.cfg](../formal/ProximityStop.cfg) は `MustSend` を破る
+- [formal/ProximityStale.cfg](../formal/ProximityStale.cfg) は `StaleMeansUntrusted` を破る
+- [formal/ProximityAdmin.cfg](../formal/ProximityAdmin.cfg) は `AdminBlind` を破る
+- [formal/wrap_broken.pv](../formal/wrap_broken.pv) は `not attacker(latlon[])` が偽
+- [formal/pseudonym_broken.pv](../formal/pseudonym_broken.pv) は `not attacker(vessel[])` が偽
 
 正しいモデルは次を満たす。
 
-- `formal/Proximity.cfg` で TLC がエラー無し。到達状態は 13
-- `formal/wrap.pv` で `not attacker(latlon[])` と `not attacker(vessel[])` が真
+- [formal/Proximity.cfg](../formal/Proximity.cfg) で TLC がエラー無し。到達状態は 13
+- [formal/wrap.pv](../formal/wrap.pv) で `not attacker(latlon[])` と `not attacker(vessel[])` が真
 
 シミュレーションは同じ入力なら同じ件数を返す。入力 `vessels=10000, neighbors_avg=10, cells=200, seconds=30, tick_s=1` の件数は、メッセージ 110000、購読セル 90000、読み取り増幅 1100000、鍵包み 1100000、tick 30 である。
 
 ## 追跡
 
-条項 ID との双方向の対応は `spec/trace.md` にある。直接の対応と導出要求を分ける。
+条項 ID との双方向の対応は [条項追跡](trace.md) にある。直接の対応と導出要求を分ける。
 
 | 条項 | この Profile の要求 | 適合試験 | TLA+ | ProVerif |
 | --- | --- | --- | --- | --- |
@@ -223,21 +223,21 @@
 | `prox-7-must-fields` | ID、緯度経度、取得時刻、速さと向きを運ぶ。平文は中継に置かない | `payload_fields`, `admin_cannot_read` | `NoPlaintext`, `KeyAligned` | `attacker(latlon)`, `attacker(vessel)` |
 | `prox-8a-show-outage` | 3 回または 9 秒で途絶とし、他船を隠すか信頼できないと示す | `own_outage` | 自船途絶は適合試験 | なし |
 | `prox-8b-peer-stale` | 9 秒未更新は信頼しない | `peer_stale` | `StaleMeansUntrusted` | なし |
-| `iss-5-store-desirable` | 導出。暗号文を 183 日残す。保全した航海は残す | `tests/test_vault.py` | なし | なし |
+| `iss-5-store-desirable` | 導出。暗号文を 183 日残す。保全した航海は残す | [tests/test_vault.py](../tests/test_vault.py) | なし | なし |
 | `iss-2-personal-def`, `iss-3-terms-f` | 導出。管理者観測に緯度経度と船名を出さない | `admin_cannot_read` | `AdminBlind`, `AdminSeesOnlyCoarse` | `attacker(latlon)`, `attacker(vessel)` |
 
 粗いセルと更新時刻は管理者に見えてよい。
 
 ## 形式仕様
 
-`formal/Proximity.tla` は船の送信、距離、セル、鍵、鮮度、警告を小さな状態で持つ。不変条件は `NoPlaintext`、`AdminBlind`、`AdminSeesOnlyCoarse`、`MustSend`、`StaleMeansUntrusted`、`WarnWhenClose`、`CellClean`、`KeyAligned` である。
+[formal/Proximity.tla](../formal/Proximity.tla) は船の送信、距離、セル、鍵、鮮度、警告を小さな状態で持つ。不変条件は `NoPlaintext`、`AdminBlind`、`AdminSeesOnlyCoarse`、`MustSend`、`StaleMeansUntrusted`、`WarnWhenClose`、`CellClean`、`KeyAligned` である。
 
-`formal/wrap.pv` は鍵包みと航海仮名を持つ。管理者相当の攻撃者は通信路を見る。
+[formal/wrap.pv](../formal/wrap.pv) は鍵包みと航海仮名を持つ。管理者相当の攻撃者は通信路を見る。
 
 ## 実行可能仕様
 
-`src/proximity_spec/` が実行可能仕様である。規範の数値と手順は、このパッケージの動作と一致させる。食い違うときはこの文書を先に直し、試験で固定する。
+[src/proximity_spec/](../src/proximity_spec/) が実行可能仕様である。規範の数値と手順は、このパッケージの動作と一致させる。食い違うときはこの文書を先に直し、試験で固定する。
 
 ## 参照実装
 
-`src/proximity_warn/` が参照実装である。中継は `RelayPort`、外部の位置情報源は `PositionSource` で差し替える。メモリ中継、Firestore エミュレータ中継、台本の位置情報源が現在の adapter である。
+[src/proximity_warn/](../src/proximity_warn/) が参照実装である。中継は `RelayPort`、外部の位置情報源は `PositionSource` で差し替える。メモリ中継、Firestore エミュレータ中継、台本の位置情報源が現在の adapter である。

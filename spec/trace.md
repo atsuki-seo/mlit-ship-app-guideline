@@ -1,6 +1,6 @@
 # 条項追跡
 
-この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。
+この文書は規範 Profile と条項台帳の対応である。引用本文は [条項索引](../citations/clauses.md) にある。
 導出要求はガイドラインが数値や手順を書いていない項目である。
 
 ## 危険海域警告（条項から仕様）
@@ -46,7 +46,7 @@
 | `prox-8b-peer-stale` | direct | proximity-warning | 判定 | 9 秒未更新は信頼しない | peer_stale |
 | `iss-2-personal-def` | derived | proximity-warning | 中継契約 | 管理者観測に緯度経度と船名を出さない | admin_cannot_read |
 | `iss-3-terms-f` | derived | proximity-warning | 中継契約 | 位置配信を前提に、中継は平文の緯度経度と船名を持たない | admin_cannot_read |
-| `iss-5-store-desirable` | derived | proximity-warning | 蓄積 | 暗号文を 183 日残す。保全した航海は残す | tests/test_vault.py |
+| `iss-5-store-desirable` | derived | proximity-warning | 蓄積 | 暗号文を 183 日残す。保全した航海は残す | [tests/test_vault.py](../tests/test_vault.py) |
 
 ## 仕様から条項
 

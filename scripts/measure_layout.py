@@ -9,6 +9,18 @@ from pathlib import Path
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 INTERPRETATION = ("解釈:", "この仕様の要求", "この仕様では", "参照実装は")
+JOB_TARGETS = {
+    "read_proximity_profile": "spec/proximity-warning.md",
+    "read_hazard_profile": "spec/hazard-area-warning.md",
+    "lookup_clause_index": "citations/clauses.md",
+    "lookup_profile_quotes": "citations/guideline.md",
+    "lookup_bundled_pdf": "citations/mlit-guideline.pdf",
+    "see_unspecified": "spec/trace.md",
+    "see_trace_json": "spec/trace.json",
+    "verify_script": "scripts/verify.sh",
+    "verify_tests": "tests/test_conformance.py",
+    "verify_hazard_tests": "tests/test_hazard_scenarios.py",
+}
 
 
 def md_links(path: Path) -> list[str]:
@@ -22,20 +34,21 @@ def md_links(path: Path) -> list[str]:
     return found
 
 
-def hops(root: Path, start: str, predicate) -> int | None:
+def hops_to(root: Path, start: str, target: str) -> int | None:
     queue = [(start, 0)]
     seen = {start}
+    wanted = str((root / target).resolve())
     while queue:
         rel, dist = queue.pop(0)
         path = root / rel
-        if path.is_file() and predicate(path):
+        if path.is_file() and str(path.resolve()) == wanted:
             return dist
         if not path.is_file():
             continue
         for href in md_links(path):
-            target = (path.parent / href).resolve()
+            dest = (path.parent / href).resolve()
             try:
-                nxt = str(target.relative_to(root.resolve()))
+                nxt = str(dest.relative_to(root.resolve()))
             except ValueError:
                 continue
             if nxt not in seen:
@@ -61,11 +74,6 @@ def unspecified_count(root: Path) -> int | None:
     trace = root / "spec" / "trace.json"
     if trace.is_file():
         return json.loads(trace.read_text()).get("unspecified_count")
-    ledger = root / "citations" / "clauses.json"
-    if ledger.is_file():
-        data = json.loads(ledger.read_text())
-        if data["clauses"] and "spec_status" in data["clauses"][0]:
-            return sum(1 for row in data["clauses"] if row["spec_status"] == "unspecified")
     return None
 
 
@@ -96,29 +104,27 @@ def run_verify(root: Path) -> str:
     return "fail"
 
 
+def readme_shape(root: Path) -> dict:
+    text = (root / "README.md").read_text()
+    headings = [line for line in text.splitlines() if line.startswith("#")]
+    return {
+        "readme_lines": len(text.splitlines()),
+        "readme_headings": len(headings),
+        "readme_md_links": len(LINK.findall(text)),
+    }
+
+
 def measure(root: Path, verify: bool) -> dict:
-    specified = hops(
-        root,
-        "README.md",
-        lambda p: p.name.endswith((".md", ".json"))
-        and "500" in p.read_text()
-        and ("prox-1a-warn-500" in p.read_text() or "①A" in p.read_text() or "WARN_M" in p.read_text()),
-    )
-    unspecified = hops(
-        root,
-        "README.md",
-        lambda p: p.suffix in {".md", ".json"}
-        and (
-            ("haz-1-warn-500" in p.read_text() and "unspecified" in p.read_text())
-            or ("未仕様" in p.read_text() and "危険海域" in p.read_text())
-        ),
-    )
+    jobs = {name: hops_to(root, "README.md", target) for name, target in JOB_TARGETS.items()}
     result = {
-        "hops_specified": specified,
-        "hops_unspecified": unspecified,
+        "hops_specified": jobs["read_proximity_profile"],
+        "hops_unspecified": jobs["see_unspecified"],
+        "jobs": jobs,
+        "unreachable": [name for name, hops in jobs.items() if hops is None],
         "citation_mix": citation_mix(root),
         "unspecified_count": unspecified_count(root),
         "check_repo": run_check(root),
+        **readme_shape(root),
     }
     if verify:
         result["verify"] = run_verify(root)
@@ -128,7 +134,7 @@ def measure(root: Path, verify: bool) -> dict:
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     verify = "--verify" in sys.argv
-    print(json.dumps(measure(root, verify), ensure_ascii=False))
+    print(json.dumps(measure(root, verify), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
