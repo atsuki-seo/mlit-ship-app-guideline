@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -12,6 +13,8 @@ REQUIRED = [
     "LICENSE",
     "NOTICE",
     "citations/guideline.md",
+    "citations/clauses.json",
+    "citations/clauses.md",
     "citations/mlit-guideline.pdf",
     "citations/figures/proximity-warning.png",
     "citations/figures/hazard-area-warning.png",
@@ -20,11 +23,19 @@ REQUIRED = [
     "citations/figures/other-info.png",
     "citations/figures/emergency-contact.png",
     "spec/proximity-warning.md",
+    "spec/trace.json",
+    "spec/trace.md",
+    "spec/decisions.md",
     "formal/Proximity.tla",
     "formal/wrap.pv",
     "src/proximity_spec/core.py",
+    "src/proximity_spec/ports.py",
+    "src/proximity_warn/adapters/memory.py",
+    "src/proximity_warn/adapters/firestore.py",
+    "src/proximity_warn/adapters/scripted_position.py",
     "tests/test_conformance.py",
     "scripts/verify.sh",
+    "scripts/check_ledger.py",
     "docs/experiments.md",
     "docs/open-preferences.md",
     "docs/out-of-conformance.md",
@@ -42,7 +53,7 @@ README_FORBIDDEN_HEADINGS = [
     "## Quick Start",
 ]
 
-CLAUSES = ["①A", "③", "④", "⑤", "⑥", "⑦", "⑧A", "⑧B", "蓄積", "秘匿"]
+PROFILE_MARKERS = ["prox-1a-warn-500", "warn_at_500", "no_warn_beyond_500"]
 SCENARIOS = [
     "warn_at_500",
     "no_warn_beyond_500",
@@ -55,12 +66,13 @@ SCENARIOS = [
     "payload_fields",
     "admin_cannot_read",
 ]
-OUT_OF_SCOPE = ["画面", "音", "振動", "本番 Firestore", "判定方法B", "AIS"]
 DECIDED = [
     ("公開文の言語", "日本語"),
     ("ライセンスの種類", "CC0"),
     ("ガイドライン本文の引用範囲", "正本 PDF を同梱"),
     ("実際の公開", "公開する"),
+    ("リポジトリ名の最終文字列", "mlit-ship-app-guideline"),
+    ("GitHub 説明の言い回し", "国土交通省ガイドラインを実装向けの仕様にする"),
 ]
 PUBLIC_BLOCK = ("artifacts/", "states/", "decisions.tsv", ".venv/", ".pytest_cache/")
 
@@ -149,10 +161,13 @@ def main() -> None:
 
     spec = (ROOT / "spec/proximity-warning.md").read_text()
     citations = (ROOT / "citations/guideline.md").read_text()
+    clauses_md = (ROOT / "citations/clauses.md").read_text()
     notice = (ROOT / "NOTICE").read_text()
     license_text = (ROOT / "LICENSE").read_text()
     if "解釈:" in citations or "この仕様の要求" in citations:
         fail("citations file contains interpretation")
+    if "解釈:" in clauses_md or "この仕様の要求" in clauses_md:
+        fail("clause ledger contains interpretation")
     if "他船が少なくとも５００ｍ以内に近づいた場合に警告を発すること。" not in citations:
         fail("citations file missing clause ①A quote")
     if "他船が少なくとも５００ｍ以内に近づいた場合に警告を発すること。" in spec:
@@ -179,6 +194,8 @@ def main() -> None:
         fail("LICENSE does not carve out the guideline PDF")
     if "CC0 の対象外" not in notice or "citations/mlit-guideline.pdf" not in notice:
         fail("NOTICE does not carve out the guideline PDF")
+    if "citations/clauses.md" not in notice:
+        fail("NOTICE does not carve out the clause ledger")
     if "CC0" not in readme or "](LICENSE)" not in readme:
         fail("README missing license")
     for needle in (
@@ -209,8 +226,6 @@ def main() -> None:
             fail("README missing landing requirement: " + needle)
     if "WARN_M" in readme or "DISPLAY_M" in readme:
         fail("README still copies decided constraint names")
-    if "保証しない" in readme:
-        fail("README still has the warranty disclaimer sentence")
     if "```\nREADME.md\n" in readme:
         fail("README still has a directory tree")
     for name in (
@@ -224,15 +239,16 @@ def main() -> None:
         figure = ROOT / "citations/figures" / name
         if figure.stat().st_size < 10000:
             fail("extracted figure is too small: " + name)
-    for phrase in OUT_OF_SCOPE:
-        if phrase not in spec:
-            fail("profile missing out-of-scope phrase: " + phrase)
-    for clause in CLAUSES:
-        if clause not in spec:
-            fail("spec missing clause: " + clause)
+    if "未仕様" not in spec:
+        fail("profile missing unspecified allowance")
+    for marker in PROFILE_MARKERS:
+        if marker not in spec:
+            fail("profile missing marker: " + marker)
     for name in SCENARIOS:
         if name not in spec:
             fail("spec missing scenario: " + name)
+    if "src/proximity_spec/" not in spec or "src/proximity_warn/" not in spec:
+        fail("profile does not separate executable spec and reference implementation")
 
     prefs = (ROOT / "docs/open-preferences.md").read_text()
     for item, value in DECIDED:
@@ -246,6 +262,8 @@ def main() -> None:
         fail("verify.sh does not look up PATH tools")
     if "command -v" not in verify:
         fail("verify.sh does not look up PATH tools")
+    if "scripts/check_ledger.py" not in verify:
+        fail("verify.sh does not run the ledger check")
 
     patterns = gitignore_patterns()
     for needed in ("artifacts/", "states/", "decisions.tsv"):
@@ -257,9 +275,18 @@ def main() -> None:
     if leaked:
         fail("public candidate still has generated or judgment files: " + ", ".join(leaked))
     if "spec/proximity-warning.md" not in public:
-        fail("public candidate missing normative spec")
-    if any(rel.startswith("docs/guideline-clauses.md") or rel == "docs/trace.md" for rel in public):
-        fail("split citation or trace files remain")
+        fail("public candidate missing normative profile")
+    if "citations/clauses.json" not in public:
+        fail("public candidate missing clause ledger")
+
+    ledger = json.loads((ROOT / "citations/clauses.json").read_text())
+    trace = json.loads((ROOT / "spec/trace.json").read_text())
+    if ledger.get("sha256") != GUIDELINE_SHA256:
+        fail("ledger hash does not match PDF")
+    if trace.get("unspecified_count", 0) < 1:
+        fail("living standard must keep unspecified clauses")
+    if any(row.get("spec_status") == "unspecified" and row.get("profiles") for row in trace["reverse"]):
+        fail("unspecified clause names a profile")
 
     sys.path.insert(0, str(ROOT / "src"))
     from proximity_warn.scenarios import SCENARIOS as runtime_scenarios
@@ -269,6 +296,7 @@ def main() -> None:
 
     print("CHECK_REPO_OK")
     print("public_files", len(public))
+    print("unspecified", trace["unspecified_count"])
 
 
 if __name__ == "__main__":

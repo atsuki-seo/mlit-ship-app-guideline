@@ -121,6 +121,11 @@ grep -q "RESULT not attacker(latlon\\[\\]) is false" artifacts/proverif-broken.t
 "$PROVERIF_BIN" formal/pseudonym_broken.pv | tee artifacts/proverif-pseudonym-broken.txt
 grep -q "RESULT not attacker(vessel\\[\\]) is false" artifacts/proverif-pseudonym-broken.txt
 
+echo "== clause ledger =="
+"$PY" scripts/build_ledger.py
+"$PY" scripts/build_trace.py
+"$PY" scripts/check_ledger.py
+
 echo "== repository layout =="
 "$PY" scripts/check_repo.py
 
