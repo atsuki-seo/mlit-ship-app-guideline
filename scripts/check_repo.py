@@ -37,7 +37,6 @@ README_HEADINGS = [
     "## Spec",
     "## Quick Start",
     "## License",
-    "## Disclaimer",
     "## Attribution",
 ]
 
@@ -180,6 +179,8 @@ def main() -> None:
             fail("README missing landing requirement: " + needle)
     if "WARN_M" in readme or "DISPLAY_M" in readme:
         fail("README still copies decided constraint names")
+    if "保証しない" in readme:
+        fail("README still has the warranty disclaimer sentence")
     if "```\nREADME.md\n" in readme:
         fail("README still has a directory tree")
     for name in (

@@ -54,13 +54,9 @@ scripts/verify.sh
 
 独自部分は CC0 1.0 である。本文は [LICENSE](LICENSE) にある。ガイドライン PDF、抜き出した本文、抜き出した図は CC0 の対象外である。詳細は [NOTICE](NOTICE) にある。
 
-## Disclaimer
-
-このリポジトリは国土交通省の公式仕様ではない。アプリの安全、法令適合、本番運用を保証しない。
-
 ## Attribution
 
-出典は国土交通省海事局「船舶におけるスマートフォンアプリ活用のためのガイドライン」平成29年3月である。次の掲載ページと PDF は国土交通省ウェブサイトへのリンクである。
+このリポジトリは国土交通省の公式仕様ではない。出典は国土交通省海事局「船舶におけるスマートフォンアプリ活用のためのガイドライン」平成29年3月である。次の掲載ページと PDF は国土交通省ウェブサイトへのリンクである。
 
 - 掲載ページ: [https://www.mlit.go.jp/maritime/maritime_tk6_000019.html](https://www.mlit.go.jp/maritime/maritime_tk6_000019.html)
 - PDF: [https://www.mlit.go.jp/common/001176064.pdf](https://www.mlit.go.jp/common/001176064.pdf)
