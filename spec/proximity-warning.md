@@ -1,14 +1,16 @@
-# 他船接近警告仕様
+# 他船接近警告 Profile
 
-この文書が規範本文である。読者はここから実装できる。ガイドライン本文の引用は `citations/guideline.md` にある。引用と、このリポジトリの解釈は混ぜない。
+この文書は判定方法Aによる他船接近警告の規範 Profile である。読者はここから実装できる。ガイドライン本文の引用は Informative であり、`citations/mlit-guideline.pdf` が正本、`citations/clauses.md` が全条項の索引、`citations/guideline.md` がこの Profile が使う条項の抜き出しである。引用と、このリポジトリの解釈は混ぜない。
 
-地位は規範である。形式仕様は `formal/`、実行可能仕様と参照実装は `src/proximity_warn/`、適合試験は `tests/` にある。
+地位は規範である。形式仕様は `formal/`、実行可能仕様は `src/proximity_spec/`、参照実装は `src/proximity_warn/`、この Profile の適合試験は `tests/` にある。条項との対応は `spec/trace.md` にある。導出要求は `spec/decisions.md` にある。
+
+未仕様の条項は未仕様のまま残す。他機能の Profile はまだ書いていない。
 
 ## 範囲
 
 対象は判定方法Aによる他船接近警告の判定、通信、途絶、秘匿、蓄積である。
 
-対象外は画面、音、振動、本番 Firestore、判定方法B、AIS である。対象外の扱いは `docs/out-of-conformance.md` にある。
+この Profile がまだ書かないものは画面、音、振動、本番 Firestore、判定方法B、AIS である。扱いは `docs/out-of-conformance.md` にある。
 
 ## 役割
 
@@ -169,7 +171,7 @@
 
 ## 適合
 
-適合試験は `src/proximity_warn/scenarios.py` の `SCENARIOS` である。各シナリオは中継を受け取り、真偽を返す。
+適合試験は `src/proximity_spec/scenarios.py` の `SCENARIOS` である。各シナリオは中継を受け取り、真偽を返す。参照実装の試験は `src/proximity_warn/scenarios.py` がメモリ中継を既定にする。
 
 メモリ中継と Firestore エミュレータで、同じシナリオが同じ合否になること。どちらも真であること。
 
@@ -211,18 +213,20 @@
 
 ## 追跡
 
-| 条項 | 引用ファイル | この仕様の要求 | 適合試験 | TLA+ | ProVerif |
+条項 ID との双方向の対応は `spec/trace.md` にある。直接の対応と導出要求を分ける。
+
+| 条項 | 引用 | この Profile の要求 | 適合試験 | TLA+ | ProVerif |
 | --- | --- | --- | --- | --- | --- |
-| ①A | `citations/guideline.md` ①A | 500 m 以内で警告 | `warn_at_500`, `no_warn_beyond_500` | `WarnWhenClose` | 対象外。判定は端末 |
-| ③ | ③ | 1000 m 以内を表示し、向きを付ける | `display_1000`, `display_across_cell` | `CellClean` | 対象外。表示は端末 |
-| ④ | ④ | 停止後も危険中は表示を残す。音と振動は対象外 | `mute_keeps_display` | 対象外 | 対象外 |
-| ⑤ | ⑤ | GPS 誤差 20 m は仮定 | 仮定 | 仮定 | 仮定 |
-| ⑥ | ⑥ | 送信間隔は 3 秒以下 | `send_period` | `MustSend` | 対象外 |
-| ⑦ | ⑦ | ID、緯度経度、取得時刻、速さと向きを運ぶ。平文は中継に置かない | `payload_fields`, `admin_cannot_read` | `NoPlaintext`, `KeyAligned` | `attacker(latlon)`, `attacker(vessel)` |
-| ⑧A | ⑧A | 3 回または 9 秒で途絶とし、他船を隠すか信頼できないと示す | `own_outage` | 対象外。自船途絶は適合試験 | 対象外 |
-| ⑧B | ⑧B | 9 秒未更新は信頼しない | `peer_stale` | `StaleMeansUntrusted` | 対象外 |
-| 蓄積 | データの蓄積 | 暗号文を 183 日残す。保全した航海は残す | `tests/test_vault.py` | 対象外 | 対象外 |
-| 秘匿 | 個人情報保護、利用規約 F | 管理者観測に緯度経度と船名を出さない | `admin_cannot_read` | `AdminBlind`, `AdminSeesOnlyCoarse` | `attacker(latlon)`, `attacker(vessel)` |
+| `prox-1a-warn-500` | ①A | 500 m 以内で警告 | `warn_at_500`, `no_warn_beyond_500` | `WarnWhenClose` | 判定は端末 |
+| `prox-3-display-1000` | ③ | 1000 m 以内を表示し、向きを付ける | `display_1000`, `display_across_cell` | `CellClean` | 表示は端末 |
+| `prox-4-mute-keeps-display` | ④ | 停止後も危険中は表示を残す。音と振動は未仕様 | `mute_keeps_display` | なし | なし |
+| `prox-5-gps-error` | ⑤ | GPS 誤差 20 m は仮定 | 仮定 | 仮定 | 仮定 |
+| `prox-6-period-3s` | ⑥ | 送信間隔は 3 秒以下 | `send_period` | `MustSend` | なし |
+| `prox-7-must-fields` | ⑦ | ID、緯度経度、取得時刻、速さと向きを運ぶ。平文は中継に置かない | `payload_fields`, `admin_cannot_read` | `NoPlaintext`, `KeyAligned` | `attacker(latlon)`, `attacker(vessel)` |
+| `prox-8a-show-outage` | ⑧A | 3 回または 9 秒で途絶とし、他船を隠すか信頼できないと示す | `own_outage` | 自船途絶は適合試験 | なし |
+| `prox-8b-peer-stale` | ⑧B | 9 秒未更新は信頼しない | `peer_stale` | `StaleMeansUntrusted` | なし |
+| `iss-5-store-desirable` | データの蓄積 | 導出。暗号文を 183 日残す。保全した航海は残す | `tests/test_vault.py` | なし | なし |
+| `iss-2-personal-def`, `iss-3-terms-f` | 個人情報保護、利用規約 F | 導出。管理者観測に緯度経度と船名を出さない | `admin_cannot_read` | `AdminBlind`, `AdminSeesOnlyCoarse` | `attacker(latlon)`, `attacker(vessel)` |
 
 粗いセルと更新時刻は管理者に見えてよい。
 
@@ -234,4 +238,8 @@
 
 ## 実行可能仕様
 
-`src/proximity_warn/` が実行可能仕様であり、参照実装である。規範の数値と手順は、このディレクトリの動作と一致させる。食い違うときはこの文書を先に直し、試験で固定する。
+`src/proximity_spec/` が実行可能仕様である。規範の数値と手順は、このパッケージの動作と一致させる。食い違うときはこの文書を先に直し、試験で固定する。
+
+## 参照実装
+
+`src/proximity_warn/` が参照実装である。中継は `RelayPort`、外部の位置情報源は `PositionSource` で差し替える。メモリ中継、Firestore エミュレータ中継、台本の位置情報源が現在の adapter である。

@@ -1,6 +1,6 @@
 # ガイドライン本文の引用
 
-このファイルは引用だけを置く。このリポジトリの解釈と要求は `spec/proximity-warning.md` にある。
+このファイルは引用だけを置く。このリポジトリの解釈と要求は仕様側にある。全条項の頁付き索引は `citations/clauses.md` にある。
 
 出典：国土交通省海事局「船舶におけるスマートフォンアプリ活用のためのガイドライン」平成29年3月。
 掲載ページ：https://www.mlit.go.jp/maritime/maritime_tk6_000019.html
@@ -8,7 +8,7 @@ PDF：https://www.mlit.go.jp/common/001176064.pdf
 利用条件：公共データ利用規約（第1.0版）。https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
 国土交通省の出典案内：https://www.mlit.go.jp/link.html
 
-正本の PDF は加工せず `citations/mlit-guideline.pdf` に置く。SHA-256 は `3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf` である。下の本文は、その PDF からこの仕様が対応を書く条項を抜き出したものである。抜き出したことは編集である。国土交通省がこのリポジトリを作成したわけではない。
+正本の PDF は加工せず `citations/mlit-guideline.pdf` に置く。SHA-256 は `3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf` である。下の本文は、その PDF から現在の Profile が対応を書く条項を抜き出したものである。抜き出したことは編集である。国土交通省がこのリポジトリを作成したわけではない。
 
 ## ①A 危険判定方法
 

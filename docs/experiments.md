@@ -31,3 +31,16 @@ README を landing page にする案を測った。現行 README は 73 行、�
 再実行スクリプトが PATH 上の道具で動くかを測った。現行スクリプトは `java` が PATH に無くても `/tmp/pws-tools` を見た。`JAVA_HOME` を無い場所にすると `java` が見つからず止まった。PATH に `java`、`proverif`、`tlc` を置いた試作は、TLC の 13 状態と ProVerif の結果を出した。PATH から外すと `missing on PATH: java` で止まった。採用したのは PATH と名前付き環境変数だけを見ること。
 
 公開候補の木に生成物と判断記録が残るかを測った。現行の無視設定のあとでも、`states/` の TLC 生成物と `decisions.tsv` が残った。採用したのは、生成物と判断記録を公開候補から外すこと。
+
+## Living Standard の置き方
+
+条項台帳は 129 件、未仕様は 55 件である。作業用の複製で置き方を測った。段数は README から Markdown リンクを辿ったファイル数である。
+
+引用を現行 Profile が使う条項だけにすると、未仕様条項 `haz-1-warn-500` の本文にも状態にも README から届かなかった。全条項索引 `citations/clauses.md` を置くと、未仕様の本文と状態はどちらも 1 段だった。`citations/guideline.md` を全条項索引に広げても段数は 1 のまま、索引が二重になった。引用への解釈混入はどちらも 0 件。`scripts/verify.sh` はどちらも通った。採用したのは、PDF を正本、`citations/clauses.md` を全条項索引、`citations/guideline.md` を現行 Profile が使う条項の抜き出しにすること。
+
+Profile を `spec/proximity-warning.md` に置く案と `spec/profiles/proximity-warning.md` に分ける案は、仕様までの段数がどちらも 1 だった。分けた案は当時の検査が `spec/proximity-warning.md` を要求して落ちた。採用したのは、機能ごとの文書を `spec/` に置くこと。
+
+実行可能仕様と参照実装を同じ `src/proximity_warn/` に置く案は、仕様本文が両者を同一視していた。分けた試作は 19 件の試験と TLC 13 状態を保った。検査が旧パス `src/proximity_warn/core.py` を要求して落ちた。採用したのは `src/proximity_spec/` と `src/proximity_warn/` を分けること。
+
+判定方法A専用の門は、台帳を足しても README が判定方法A専用のままなら通った。未仕様 55 件を許す門は、Living Standard の README で `CHECK_REPO_OK` と `VERIFY_OK` を出した。採用したのは未仕様条項を許す門である。
+
