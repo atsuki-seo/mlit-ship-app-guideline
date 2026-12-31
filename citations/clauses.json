@@ -1,0 +1,1585 @@
+{
+  "source_pdf": "citations/mlit-guideline.pdf",
+  "title": "船舶におけるスマートフォンアプリ活用のためのガイドライン",
+  "publisher": "国土交通省海事局",
+  "edition": "平成29年3月",
+  "informative": true,
+  "sha256": "3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf",
+  "clause_count": 129,
+  "clauses": [
+    {
+      "id": "cover-title",
+      "printed_page": 0,
+      "pdf_page": 1,
+      "section": "表紙",
+      "function": "共通",
+      "text": "船舶におけるスマートフォンアプリ活用のためのガイドライン",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "cover-date",
+      "printed_page": 0,
+      "pdf_page": 1,
+      "section": "表紙",
+      "function": "共通",
+      "text": "平成２９年３月",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "cover-publisher",
+      "printed_page": 0,
+      "pdf_page": 1,
+      "section": "表紙",
+      "function": "共通",
+      "text": "国土交通省海事局",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-1",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "共通",
+      "text": "１．ガイドラインの目的",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-2",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "共通",
+      "text": "２．スマートフォンアプリに期待される機能",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "共通",
+      "text": "３．機能ごとの留意点",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-1",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "他船接近警告",
+      "text": "（１）他船接近警告",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-2",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "危険海域警告",
+      "text": "（２）危険海域警告",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-3",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "航行支援情報提供",
+      "text": "（３）航行支援情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-4",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "航海前情報提供",
+      "text": "（４）航海前情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-5",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "その他情報提供",
+      "text": "（５）その他情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-6",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "緊急連絡",
+      "text": "（６）緊急連絡",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "toc-3-7",
+      "printed_page": 1,
+      "pdf_page": 2,
+      "section": "目次",
+      "function": "共通",
+      "text": "（７）課題の整理",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー",
+        "運用者"
+      ]
+    },
+    {
+      "id": "purpose-land",
+      "printed_page": 2,
+      "pdf_page": 3,
+      "section": "１",
+      "function": "共通",
+      "text": "近年のスマートフォンの急速な普及に伴い、カーナビの機能を有するアプリや電車の位置を把握するアプリが一般的に普及するなど、陸上交通におけるスマートフォンの活用が拡大している。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "purpose-sea",
+      "printed_page": 2,
+      "pdf_page": 3,
+      "section": "１",
+      "function": "共通",
+      "text": "海上においても、波や天候の情報を把握するアプリや船の位置を把握するアプリなどが提供されるようになったが、海上は陸上と違い、電波の到達範囲に限界があることや、道路・線路が存在しないことなどの特殊性を有しており、これらに起因する様々な課題が存在する。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "purpose-aim",
+      "printed_page": 2,
+      "pdf_page": 3,
+      "section": "１",
+      "function": "共通",
+      "text": "このガイドラインは、これらの課題とその対応方法を整理することにより、アプリの開発を促進し、海上交通の安全性向上に資するアプリを広く普及させることを目的としている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "purpose-must-follow",
+      "printed_page": 2,
+      "pdf_page": 3,
+      "section": "１",
+      "function": "共通",
+      "text": "ガイドラインに記載された機能をアプリに搭載する場合には、３．機能ごとの留意点への対応が求められる",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "purpose-equivalent-ok",
+      "printed_page": 2,
+      "pdf_page": 3,
+      "section": "１",
+      "function": "共通",
+      "text": "今後の技術の高度化により同等の安全性を確保できる方法が開発された際は、その方法を用いることを妨げない。",
+      "strength": "妨げない",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-expected",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "共通",
+      "text": "海上交通の安全性向上のためのアプリには、主に６つの機能の実装が期待される。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-proximity",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "他船接近警告",
+      "text": "他船接近警告",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-hazard",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "危険海域警告",
+      "text": "危険海域警告",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-nav",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "航行支援情報提供",
+      "text": "航行支援情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-prevoyage",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "航海前情報提供",
+      "text": "航海前情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-other",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "その他情報提供",
+      "text": "その他情報提供",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "functions-emergency",
+      "printed_page": 3,
+      "pdf_page": 4,
+      "section": "２",
+      "function": "緊急連絡",
+      "text": "緊急連絡",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-methods-two",
+      "printed_page": 4,
+      "pdf_page": 5,
+      "section": "３（１）①",
+      "function": "他船接近警告",
+      "text": "他船の接近を警告する方法としては、「A) 他船が一定距離以内に近づいた場合に警告する方法」と「B) 自船・他船の進行を予測して、衝突のおそれがある場合に警告する方法」の２種類が考えられる。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1a-heading",
+      "printed_page": 4,
+      "pdf_page": 5,
+      "section": "３（１）①A",
+      "function": "他船接近警告",
+      "text": "A) 他船が一定距離以内に近づいた場合に警告する方法",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1a-warn-500",
+      "printed_page": 4,
+      "pdf_page": 5,
+      "section": "３（１）①A",
+      "function": "他船接近警告",
+      "text": "他船が少なくとも５００ｍ以内に近づいた場合に警告を発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1a-reason",
+      "printed_page": 4,
+      "pdf_page": 5,
+      "section": "３（１）①A",
+      "function": "他船接近警告",
+      "text": "５００ｍ",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-heading",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "B) 自船・他船の進路を予測して、衝突のおそれがある場合に警告する方法",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-warn-collision",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "ドップラー測位※により GPS から得られる自船・他船の移動速度・移動向き又は過去の位置の変化から計算した自船・他船の移動速度・移動向きに基づき、自船・他船が将来、衝突する関係にある場合に警告を発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-straight",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "具体的には、自船・他船が直進していると判断でき、かつ、予測される将来の自船・他船の位置が任意の距離以内に接近する場合に警告を発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-equivalent",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "ただし、これと同等以上の精度を持つと考えられる方法によって、直進の判断及び衝突する関係にあるか否かの判断をしてもよい。",
+      "strength": "妨げない",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-doppler-note",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "受信機の移動による受信電波の周波数変化を利用して移動速度・移動向きを算出する方法",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-reason-turn",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "変針中は将来の進路が予測できない。直進していると判断できる場合にのみ進路が予測できる。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-1b-reason-std",
+      "printed_page": 5,
+      "pdf_page": 6,
+      "section": "３（１）①B",
+      "function": "他船接近警告",
+      "text": "過去の６点の位置情報のうち隣接する各２点から計算した５つの移動向き又は GPS から得られる過去５つの移動向きを比較し、その標準偏差が３度以内であれば直進していると判断する。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-2-ais-a",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）②",
+      "function": "他船接近警告",
+      "text": "「①危険判定方法」のうち「A) 他船が一定距離以内に近づいた場合に警告する方法」を使用する場合は、AIS から得られた位置情報を使用して、他船が一定距離以内に近づいたことを判断すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-2-ais-b",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）②",
+      "function": "他船接近警告",
+      "text": "「B) 自船・他船の進路を予測して、衝突のおそれがある場合に警告する方法」を使用する場合は、AIS から得られた速力・針路を直進の判断及び将来の位置の予測に使用すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-2-simple-ais",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）②",
+      "function": "他船接近警告",
+      "text": "ただし、簡易型 AIS から得られる情報は高速で航行していても３０秒という長い間隔で更新されるため、そのことをあらかじめ示した上で過去の１点の位置で得られた移動向きから将来の位置を予測するか、若しくは危険判定に使用しないこと。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-heading-gps",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "他船を画面上に表示する際、GPS から得られる移動向きを使用する場合は、その移動向きの方向に船首を向けて表示する。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-heading-two-point",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "過去の位置の変化から計算した移動向きを使用する場合は、過去の２点の位置情報から移動向きを計算し、その移動向きの方向に船首を向けて表示する。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-slow-ok",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "ただし、移動速度が遅い場合はこの表示方法によらなくてもよい。",
+      "strength": "妨げない",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-display-1000",
+      "printed_page": 6,
+      "pdf_page": 7,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "また、少なくとも半径１，０００ｍ以内にいる他船の動静を表示可能とすること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-shape-color",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "他船の表示形状・色は、他の表示物との見分けがつきやすく、視認性が高いものとすること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-ais-style-desirable",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "AIS から得られた位置情報を表示する場合は、国際的な表示方法（IEC 62288）を参考にしつつ、AIS とスマートフォンのように精度が異なる GPS から得られる位置情報の表示に違いを持たせることも検討することが望ましい",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-3-ais-style-visibility",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）③",
+      "function": "他船接近警告",
+      "text": "そうする場合は視認性が低下しないようにしなければならない。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-4-sound-vibrate",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）④",
+      "function": "他船接近警告",
+      "text": "他船接近警告を発する場合には、危険と判定される間、継続して、大音量の音と振動による警告を併用して発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-4-screen-red",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）④",
+      "function": "他船接近警告",
+      "text": "その間、スマートフォンの画面上に他船が接近している旨を表示するとともに、接近している他船を赤色で強調して表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-4-mute-keeps-display",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）④",
+      "function": "他船接近警告",
+      "text": "警告を停止する機能を有する場合は、警告を停止した後、危険と判定される間は、スマートフォンの画面上に他船が接近している旨を表示し続けること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-5-gps-error",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）⑤",
+      "function": "他船接近警告",
+      "text": "海上におけるスマートフォンの GPS の誤差は、概ね２０ｍ以内であった。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-5-gps-ok",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "section": "３（１）⑤",
+      "function": "他船接近警告",
+      "text": "そのため、他船接近警告を発する上では問題ない。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-6-period-3s",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑥",
+      "function": "他船接近警告",
+      "text": "自船・他船の位置情報をサーバーと送受信する間隔は、３秒以下とすること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-6-reason-ais",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑥",
+      "function": "他船接近警告",
+      "text": "クラス A AIS は、航行速度に応じて２秒～３分ごとに通信している。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-6-reason-radar",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑥",
+      "function": "他船接近警告",
+      "text": "一般的なレーダーの回転周期は３秒程度である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-6-reason-choice",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑥",
+      "function": "他船接近警告",
+      "text": "小型船舶は操作性能が高いため通信頻度を高くした方がより安全に寄与するものの、一般的なスマートフォンの演算処理能力やサーバーとスマートフォンとの通信に要する時間を考慮し、少なくとも３秒ごと（レーダーの回転周期と同等）に通信を行う。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-7-must-fields",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑦",
+      "function": "他船接近警告",
+      "text": "少なくとも次のデータをサーバーとスマートフォンとの間で通信すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-7-id",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑦",
+      "function": "他船接近警告",
+      "text": "スマートフォンを識別するための ID",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-7-latlon",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑦",
+      "function": "他船接近警告",
+      "text": "スマートフォンの GPS から得た緯度・経度情報",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-7-acquired-at",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑦",
+      "function": "他船接近警告",
+      "text": "緯度・経度情報を取得した時刻",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-7-speed-heading",
+      "printed_page": 8,
+      "pdf_page": 9,
+      "section": "３（１）⑦",
+      "function": "他船接近警告",
+      "text": "GPS から得られる移動速度・移動向きを使用する場合は、移動速度・移動向きの情報",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "prox-8a-show-outage",
+      "printed_page": 9,
+      "pdf_page": 10,
+      "section": "３（１）⑧A",
+      "function": "他船接近警告",
+      "text": "スマートフォンが通信エリア外となった場合や、通信制限により必要なデータの通信ができなくなった場合などを含め、３回又は９秒以上、通信が正常にできなくなった場合は、ただちにその旨を表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-8a-hide-or-mark",
+      "printed_page": 9,
+      "pdf_page": 10,
+      "section": "３（１）⑧A",
+      "function": "他船接近警告",
+      "text": "さらに、この場合には、他船の位置情報が信頼できなくなるため、他船の位置情報を表示しないこととするか、信頼できないことをバツ印かそれに準じる表示や文字により明示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "prox-8b-peer-stale",
+      "printed_page": 9,
+      "pdf_page": 10,
+      "section": "３（１）⑧B",
+      "function": "他船接近警告",
+      "text": "他船の位置情報が９秒以上更新されなかった場合は、その他船の位置情報が信頼できないことをバツ印かそれに準じる表示や文字により明示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-1-warn-500",
+      "printed_page": 10,
+      "pdf_page": 11,
+      "section": "３（２）①",
+      "function": "危険海域警告",
+      "text": "危険海域（浅瀬、岩礁、漁網、障害物がある海域）が少なくとも進行方向に見て５００ｍ以内に近づいた場合に警告を発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-1-reason",
+      "printed_page": 10,
+      "pdf_page": 11,
+      "section": "３（２）①",
+      "function": "危険海域警告",
+      "text": "２８秒（航行中に危険海域が接近していることの警告を受けてから、危険海域を回避するまでに必要な時間）",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-2-caution-enter",
+      "printed_page": 10,
+      "pdf_page": 11,
+      "section": "３（２）②",
+      "function": "危険海域警告",
+      "text": "注意海域（交通量・事故が多い海域、河川法や自治体による条例に基づく通航禁止海域、ローカルルールのある海域）に入った場合に少なくとも注意喚起を発すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-2-reason",
+      "printed_page": 10,
+      "pdf_page": 11,
+      "section": "３（２）②",
+      "function": "危険海域警告",
+      "text": "注意海域は、進入後ただちに危険が生じる海域ではないため、少なくとも入った後に注意を促すことで足りる。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-methods",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "危険海域への接近警告、注意海域への進入の注意喚起を発する場合には、次の方法を用いること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-mute-keeps-display",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "危険海域への接近警告を停止する機能を有する場合は、警告を停止した後、危険海域への接近が継続していると判定される間は表示を続けること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-warn-sound",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "継続して、大音量の音と振動を併用して発すること",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-warn-display",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "接近している危険海域を赤色で強調表示するとともに、危険の種類を表示すること",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-caution-sound",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "一度だけ、大音量の音と振動を併用して発すること",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-3-caution-display",
+      "printed_page": 11,
+      "pdf_page": 12,
+      "section": "３（２）③",
+      "function": "危険海域警告",
+      "text": "進入している注意海域を橙色・黄色系統の色で強調表示するとともに、注意の種類を表示すること",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-4-collect-hazard",
+      "printed_page": 12,
+      "pdf_page": 13,
+      "section": "３（２）④",
+      "function": "危険海域警告",
+      "text": "危険海域情報は、マリーナや漁協からの聞き取りによって、地域ごとに収集する。",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "haz-4-collect-caution",
+      "printed_page": 12,
+      "pdf_page": 13,
+      "section": "３（２）④",
+      "function": "危険海域警告",
+      "text": "注意海域情報は、運輸安全委員会の船舶事故ハザードマップを活用して作成する。",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "haz-5-show-outage",
+      "printed_page": 12,
+      "pdf_page": 13,
+      "section": "３（２）⑤",
+      "function": "危険海域警告",
+      "text": "スマートフォンが通信エリア外となった場合や、通信制限により必要なデータの通信ができなくなった場合などを含め、３回又は９秒以上、通信が正常にできなくなった場合は、ただちにその旨を表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "haz-5-preloaded-ok",
+      "printed_page": 12,
+      "pdf_page": 13,
+      "section": "３（２）⑤",
+      "function": "危険海域警告",
+      "text": "ただし、あらかじめ危険海域情報、注意海域情報を取得した海域内を移動する場合は、これらの表示を行わなくてよい。",
+      "strength": "妨げない",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "nav-1-refer-sources",
+      "printed_page": 13,
+      "pdf_page": 14,
+      "section": "３（３）①",
+      "function": "航行支援情報提供",
+      "text": "航行中に利用可能な航行支援情報（波高、風向・風速、天候、潮位、海潮流、海上安全情報等）を提供する場合には、以下の入手方法を参考にすること。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-wave-forecast",
+      "printed_page": 13,
+      "pdf_page": 14,
+      "section": "３（３）①A",
+      "function": "航行支援情報提供",
+      "text": "気象庁による地方海上分布予報では、６時間毎に２４時間先までの波高予想が発表されている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-wave-png",
+      "printed_page": 13,
+      "pdf_page": 14,
+      "section": "３（３）①A",
+      "function": "航行支援情報提供",
+      "text": "波高予想は画像データ（PNG 形式）で公開されているため、これを読み取り、アプリ内で配信することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "nav-1-wave-obs",
+      "printed_page": 13,
+      "pdf_page": 14,
+      "section": "３（３）①A",
+      "function": "航行支援情報提供",
+      "text": "その他に、気象庁の６地点、港湾局の７８地点で観測した波高の実測値が公表されている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-wind-forecast",
+      "printed_page": 13,
+      "pdf_page": 14,
+      "section": "３（３）①B",
+      "function": "航行支援情報提供",
+      "text": "気象庁による地方海上分布予報では、６時間毎に２４時間先までの風向・風速予想が発表されている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-wind-obs",
+      "printed_page": 14,
+      "pdf_page": 15,
+      "section": "３（３）①B",
+      "function": "航行支援情報提供",
+      "text": "その他に、気象庁のアメダス、海上保安庁の海の安全情報（沿岸域情報提供システム）では観測した風向・風速の実測値が公表されている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-weather",
+      "printed_page": 14,
+      "pdf_page": 15,
+      "section": "３（３）①C",
+      "function": "航行支援情報提供",
+      "text": "気象庁による天気分布予報では、毎日５時・１１時・１７時の３回、２４時間（又は３０時間）先までの天気予報が発表されている。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-1-tide",
+      "printed_page": 15,
+      "pdf_page": 16,
+      "section": "３（３）①D",
+      "function": "航行支援情報提供",
+      "text": "気象庁による潮位表では、全国各地における１時間ごとの潮位の予測値がテキストデータ及び PDF データで公開されているため、これを読み取り、アプリで配信することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "nav-1-current",
+      "printed_page": 15,
+      "pdf_page": 16,
+      "section": "３（３）①E",
+      "function": "航行支援情報提供",
+      "text": "海上保安庁による海洋速報（平日毎日１回、SHAPE 形式、kml 形式）、潮流情報（来島海峡、任意の日時、GIF 形式）が公開されているため、これを読み取り、アプリで配信することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "nav-1-safety",
+      "printed_page": 16,
+      "pdf_page": 17,
+      "section": "３（３）①F",
+      "function": "航行支援情報提供",
+      "text": "海上保安庁による海の安全情報（沿岸域情報提供システム）では、海上安全情報として、海上工事情報、海上行事予定等（テキスト形式、PNG 形式等）が公開されているため、これを読み取り、アプリで配信することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "nav-1-area-map",
+      "printed_page": 16,
+      "pdf_page": 17,
+      "section": "３（３）①G",
+      "function": "航行支援情報提供",
+      "text": "日本小型船舶検査機構による航行区域参考図（小型船舶の船舶検査証書に記載されている「航行区域」をわかりやすく表現した図）が PDF データで公開されているため、これを読み取り、アプリで配信することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "nav-1-other-jma",
+      "printed_page": 16,
+      "pdf_page": 17,
+      "section": "３（３）①",
+      "function": "航行支援情報提供",
+      "text": "その他、気象庁や海上保安庁のホームページから海上警報、海上予報、雨量等の情報を入手することが可能である。",
+      "strength": "参考",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "nav-2-overlay",
+      "printed_page": 17,
+      "pdf_page": 18,
+      "section": "３（３）②",
+      "function": "航行支援情報提供",
+      "text": "航行中に利用可能な航行支援情報（波高、風向・風速、天候、潮位、海潮流、海上安全情報等）を表示する場合には、アプリ内で地図上に重畳して表示することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "nav-3-route-no-block",
+      "printed_page": 18,
+      "pdf_page": 19,
+      "section": "３（３）③",
+      "function": "航行支援情報提供",
+      "text": "航行中に推奨航路情報（主として危険海域、注意海域を通過せず、安全上、航行することが推奨される航路の情報）を提供する場合には、他の表示の妨げにならないように表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "nav-3-captain-before",
+      "printed_page": 18,
+      "pdf_page": 19,
+      "section": "３（３）③",
+      "function": "航行支援情報提供",
+      "text": "提供する推奨航路情報は航海計画の一例を示すにとどまるものであること及び航行中は自己の判断に従って操船するべきことを情報の提供前に表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "pre-1-refer",
+      "printed_page": 19,
+      "pdf_page": 20,
+      "section": "３（４）①",
+      "function": "航海前情報提供",
+      "text": "航海前に利用可能な航行支援情報（波高、風向・風速、天候、潮位）の予報を提供する場合には、「（３）航行支援情報提供」のうち「①情報の取得方法」を参考にすること。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "pre-1-overlay",
+      "printed_page": 19,
+      "pdf_page": 20,
+      "section": "３（４）①",
+      "function": "航海前情報提供",
+      "text": "航行しようとする海域における少なくとも翌日の航行支援情報（波高、風向・風速、天候、潮位）をアプリ内で地図上に重畳して表示することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "pre-2-provide-collected",
+      "printed_page": 19,
+      "pdf_page": 20,
+      "section": "３（４）②",
+      "function": "航海前情報提供",
+      "text": "航海前に利用可能な危険海域情報、注意海域情報を提供する場合には、「（２）危険海域警告」のうち「⑤危険海域情報、注意海域情報の収集」により収集した情報を提供すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "pre-2-overlay",
+      "printed_page": 19,
+      "pdf_page": 20,
+      "section": "３（４）②",
+      "function": "航海前情報提供",
+      "text": "航行しようとする海域における危険海域情報、注意海域情報をアプリ内で地図上に重畳して表示することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "pre-3-route-and-hazard",
+      "printed_page": 20,
+      "pdf_page": 21,
+      "section": "３（４）③",
+      "function": "航海前情報提供",
+      "text": "航海前に推奨航路情報を提供する場合には、任意の海域における推奨航路情報を表示するとともに、危険海域情報、注意海域情報を併せて表示できること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "pre-3-captain-before",
+      "printed_page": 20,
+      "pdf_page": 21,
+      "section": "３（４）③",
+      "function": "航海前情報提供",
+      "text": "提供する推奨航路情報は航海計画の一例を示すにとどまるものであること及び航行中は自己の判断に従って操船するべきことを情報の提供前に表示すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-1-local-overlay",
+      "printed_page": 21,
+      "pdf_page": 22,
+      "section": "３（５）①",
+      "function": "その他情報提供",
+      "text": "マリーナの情報、給油場所の情報、観光情報、釣りスポットの情報など、アプリの利便性と魅力を向上させるための情報提供をアプリ内で地図上に重畳して行うことが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-1-toggle",
+      "printed_page": 21,
+      "pdf_page": 22,
+      "section": "３（５）①",
+      "function": "その他情報提供",
+      "text": "（１）から（４）までの情報の表示の妨げとならないように表示・非表示を切り替える機能を設けること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-2-checklist",
+      "printed_page": 21,
+      "pdf_page": 22,
+      "section": "３（５）②",
+      "function": "その他情報提供",
+      "text": "次に例示するような発航前点検でチェックすべきポイントを表示する機能を有することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-2-example-hull",
+      "printed_page": 21,
+      "pdf_page": 22,
+      "section": "３（５）②A",
+      "function": "その他情報提供",
+      "text": "船体に亀裂や破口はないですか。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-2-example-coolant",
+      "printed_page": 22,
+      "pdf_page": 23,
+      "section": "３（５）②A",
+      "function": "その他情報提供",
+      "text": "冷却清水の量は十分ですか。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-2-example-lifejacket",
+      "printed_page": 22,
+      "pdf_page": 23,
+      "section": "３（５）②A",
+      "function": "その他情報提供",
+      "text": "ライフジャケットを着用しましたか。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-2-after-start",
+      "printed_page": 22,
+      "pdf_page": 23,
+      "section": "３（５）②B",
+      "function": "その他情報提供",
+      "text": "エンジンから異常な音や臭いは出ていませんか。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-3-troubleshoot",
+      "printed_page": 23,
+      "pdf_page": 24,
+      "section": "３（５）③",
+      "function": "その他情報提供",
+      "text": "次に示す洋上でのトラブルシューティング情報を表示する機能を有することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-3-example-engine",
+      "printed_page": 23,
+      "pdf_page": 24,
+      "section": "３（５）③",
+      "function": "その他情報提供",
+      "text": "エンジンがかからない",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-3-maker-note",
+      "printed_page": 24,
+      "pdf_page": 25,
+      "section": "３（５）③",
+      "function": "その他情報提供",
+      "text": "処置方法等についてはメーカー・モデルによって異なる場合があります。",
+      "strength": "参考",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "oth-4-safety-info",
+      "printed_page": 24,
+      "pdf_page": 25,
+      "section": "３（５）④",
+      "function": "その他情報提供",
+      "text": "船舶の航行やその安全確保に役立つ情報を表示する機能を有することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "emg-1-118",
+      "printed_page": 25,
+      "pdf_page": 26,
+      "section": "３（６）①",
+      "function": "緊急連絡",
+      "text": "海上で事故が発生するなどして緊急に救助を要する場合に、簡単な操作で１１８番（海上保安庁）又はあらかじめ登録した任意の連絡先に通報する機能を有することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "emg-2-optional-warn",
+      "printed_page": 25,
+      "pdf_page": 26,
+      "section": "３（６）②",
+      "function": "緊急連絡",
+      "text": "他船に対して任意で警告する機能を有する場合は、他船を選択して、定型・任意のメッセージ送信又はアプリ内のデータ通信による通話ができること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "emg-2-no-far-warn",
+      "printed_page": 25,
+      "pdf_page": 26,
+      "section": "３（６）②",
+      "function": "緊急連絡",
+      "text": "ただし、間違いやいたずらによる警告を防ぐため、１，０００ｍ以上離れた位置（衝突のおそれがない位置）にいる他船には警告させないこと。",
+      "strength": "すること",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "emg-2-official-alert",
+      "printed_page": 25,
+      "pdf_page": 26,
+      "section": "３（６）②",
+      "function": "緊急連絡",
+      "text": "さらに、衝突や乗揚げのおそれがある時や津波発生などの緊急時に、国や関係者からの警告を受けてそれを表示する機能を有することが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "アプリ"
+      ]
+    },
+    {
+      "id": "iss-1-radio-issue",
+      "printed_page": 26,
+      "pdf_page": 27,
+      "section": "３（７）①",
+      "function": "共通",
+      "text": "スマートフォンアプリを運用する会社がスマートフォンに向けて AIS 情報を配信する場合、電波法上の課題が存在する。",
+      "strength": "参考",
+      "targets": [
+        "運用者",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "iss-1-radio-59",
+      "printed_page": 26,
+      "pdf_page": 27,
+      "section": "３（７）①",
+      "function": "共通",
+      "text": "何人も法律に別段の定めがある場合を除くほか、特定の相手方に対して行われる無線通信を傍受してその存在若しくは内容を漏らし、又はこれを窃用してはならない。",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-1-gray-a",
+      "printed_page": 26,
+      "pdf_page": 27,
+      "section": "３（７）①",
+      "function": "共通",
+      "text": "事業者自らが受信設備を介して AIS 情報を取得し、海運会社等の無線局免許人に提供するサービスにおいては、他の船舶の AIS 情報を提供する場合であっても、その情報が既に船舶局間で共有されているものであることから、「存在若しくは内容を漏らす」に該当しないこと",
+      "strength": "参考",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-2-personal-def",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）②",
+      "function": "共通",
+      "text": "「個人情報」とは、氏名、生年月日等により、特定の個人を識別することができる情報を指している。",
+      "strength": "参考",
+      "targets": [
+        "運用者",
+        "サーバー"
+      ]
+    },
+    {
+      "id": "iss-3-terms-must",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③",
+      "function": "共通",
+      "text": "アプリを配信する際の利用規約には、次の内容を含めること。",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-a",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③A",
+      "function": "共通",
+      "text": "船舶の航行における参考情報の提供を目的としており、地図情報も直接の航海の用には使用できないこと",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-b",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③B",
+      "function": "共通",
+      "text": "スマートフォンの GPS から得た自船・他船の位置情報や地図情報には、実際の位置とのずれが存在すること",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-c",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③C",
+      "function": "共通",
+      "text": "スマートフォンが通信エリア外にある場合など、通信が正常にできなくなる場合があること",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-d",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③D",
+      "function": "共通",
+      "text": "A)、B)、C)のことを認識した上で、船舶の航行においては、海上交通法規の遵守や航海計器の適切な使用などの関係法令の遵守を優先すること",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-e",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③E",
+      "function": "共通",
+      "text": "アプリは個人の責任で使用すること、アプリの使用により船舶事故等に至ったとしてもスマートフォンアプリを運用する会社は責任を取らないこと",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-f",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③F",
+      "function": "共通",
+      "text": "スマートフォンの GPS から得た自船の位置情報を他船又は行政機関に配信すること",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-3-terms-g",
+      "printed_page": 27,
+      "pdf_page": 28,
+      "section": "３（７）③G",
+      "function": "共通",
+      "text": "危険海域、注意海域はすべての情報を網羅しているとは限らないこと",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-4-map-tos",
+      "printed_page": 28,
+      "pdf_page": 29,
+      "section": "３（７）④",
+      "function": "共通",
+      "text": "Google や Apple などが提供するスマートフォンアプリ用の地図情報を使用する場合は、それぞれの利用規約に則り使用すること。",
+      "strength": "すること",
+      "targets": [
+        "アプリ",
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-4-chart-permit",
+      "printed_page": 28,
+      "pdf_page": 29,
+      "section": "３（７）④",
+      "function": "共通",
+      "text": "海図に類似する内容の地図情報をスマートフォンアプリで使用することは、水路業務法第２５条の「海図に類似の刊行物の発行」に該当し、海上保安庁長官の許可を受けなければならない場合がある。",
+      "strength": "すること",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-4-google-not-chart",
+      "printed_page": 28,
+      "pdf_page": 29,
+      "section": "３（７）④",
+      "function": "共通",
+      "text": "Google や Apple などが提供する地図情報（平成２８年１１月現在）は、海岸線が表示されるだけであるため「海図に類似の刊行物」には該当しない。",
+      "strength": "参考",
+      "targets": [
+        "運用者"
+      ]
+    },
+    {
+      "id": "iss-5-store-desirable",
+      "printed_page": 28,
+      "pdf_page": 29,
+      "section": "３（７）⑤",
+      "function": "共通",
+      "text": "船舶の位置情報は、船舶事故が起きた際に事実関係を明らかにするための参考情報として有効に活用できるため、一定期間の位置情報をサーバーに蓄積しておくことが望ましい。",
+      "strength": "望ましい",
+      "targets": [
+        "サーバー",
+        "運用者"
+      ]
+    }
+  ]
+}
