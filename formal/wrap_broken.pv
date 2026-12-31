@@ -1,0 +1,26 @@
+(* Broken variant: content key published in the clear. *)
+
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun aenc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; adec(aenc(m, pk(k)), k) = m.
+
+fun senc(bitstring, bitstring): bitstring.
+reduc forall m: bitstring, k: bitstring; sdec(senc(m, k), k) = m.
+
+free c: channel.
+free latlon: bitstring [private].
+free vessel: bitstring [private].
+
+query attacker(latlon).
+
+let sender(skR: skey) =
+  new ck: bitstring;
+  out(c, ck);
+  out(c, senc(latlon, ck)).
+
+process
+  new skR: skey;
+  out(c, pk(skR));
+  !sender(skR)

@@ -1,0 +1,36 @@
+(* Broken variant of wrap.pv: the voyage id is the vessel identity. *)
+
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun aenc(bitstring, pkey): bitstring.
+reduc forall m: bitstring, k: skey; adec(aenc(m, pk(k)), k) = m.
+
+fun senc(bitstring, bitstring): bitstring.
+reduc forall m: bitstring, k: bitstring; sdec(senc(m, k), k) = m.
+
+free c: channel.
+free latlon: bitstring [private].
+free vessel: bitstring [private].
+
+query attacker(latlon).
+query attacker(vessel).
+
+let voyage_session(skR: skey) =
+  new ck: bitstring;
+  out(c, vessel);
+  out(c, senc((latlon, vessel), ck));
+  out(c, aenc(ck, pk(skR))).
+
+let receiver(skR: skey) =
+  in(c, voyage: bitstring);
+  in(c, ct: bitstring);
+  in(c, wrapped: bitstring);
+  let ck: bitstring = adec(wrapped, skR) in
+  let (=latlon, =vessel) = sdec(ct, ck) in
+  0.
+
+process
+  new skR: skey;
+  out(c, pk(skR));
+  ((!voyage_session(skR)) | (!receiver(skR)))
