@@ -13,6 +13,12 @@ REQUIRED = [
     "NOTICE",
     "citations/guideline.md",
     "citations/mlit-guideline.pdf",
+    "citations/figures/proximity-warning.png",
+    "citations/figures/hazard-area-warning.png",
+    "citations/figures/navigation-support.png",
+    "citations/figures/pre-voyage-info.png",
+    "citations/figures/other-info.png",
+    "citations/figures/emergency-contact.png",
     "spec/proximity-warning.md",
     "formal/Proximity.tla",
     "formal/wrap.pv",
@@ -27,12 +33,12 @@ REQUIRED = [
 GUIDELINE_SHA256 = "3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf"
 
 README_HEADINGS = [
-    "## 仕様",
-    "## 範囲",
-    "## 実装状況",
-    "## 免責",
-    "## 構成",
-    "## 再実行",
+    "## Scope",
+    "## Spec",
+    "## Quick Start",
+    "## License",
+    "## Disclaimer",
+    "## Attribution",
 ]
 
 CLAUSES = ["①A", "③", "④", "⑤", "⑥", "⑦", "⑧A", "⑧B", "蓄積", "秘匿"]
@@ -148,6 +154,44 @@ def main() -> None:
         fail("NOTICE does not carve out the guideline PDF")
     if "CC0" not in readme or "citations/mlit-guideline.pdf" not in readme:
         fail("README missing license or bundled PDF")
+    for needle in (
+        "https://www.mlit.go.jp/maritime/maritime_tk6_000019.html",
+        "https://www.mlit.go.jp/common/001176064.pdf",
+        "国土交通省ウェブサイト",
+        "公式仕様ではない",
+        'src="citations/figures/proximity-warning.png"',
+        'src="citations/figures/hazard-area-warning.png"',
+        'src="citations/figures/navigation-support.png"',
+        'src="citations/figures/pre-voyage-info.png"',
+        'src="citations/figures/other-info.png"',
+        'src="citations/figures/emergency-contact.png"',
+        'width="200"',
+        "他船接近警告",
+        "危険海域警告",
+        "航行支援情報提供",
+        "航海前情報提供",
+        "その他情報提供",
+        "緊急連絡",
+        "](spec/proximity-warning.md)",
+        "](citations/guideline.md)",
+    ):
+        if needle not in readme:
+            fail("README missing landing requirement: " + needle)
+    if "WARN_M" in readme or "DISPLAY_M" in readme:
+        fail("README still copies decided constraint names")
+    if "```\nREADME.md\n" in readme:
+        fail("README still has a directory tree")
+    for name in (
+        "proximity-warning.png",
+        "hazard-area-warning.png",
+        "navigation-support.png",
+        "pre-voyage-info.png",
+        "other-info.png",
+        "emergency-contact.png",
+    ):
+        figure = ROOT / "citations/figures" / name
+        if figure.stat().st_size < 10000:
+            fail("extracted figure is too small: " + name)
     for clause in CLAUSES:
         if clause not in spec:
             fail("spec missing clause: " + clause)
