@@ -40,8 +40,30 @@ REQUIRED = [
     "tests/test_hazard_scenarios.py",
     "scripts/verify.sh",
     "scripts/check_ledger.py",
+    "scripts/build_figures.py",
+    "scripts/check_figures.py",
     "docs/experiments.md",
     "docs/open-preferences.md",
+    "spec/figures/proximity-distance.svg",
+    "spec/figures/proximity-distance.png",
+    "spec/figures/proximity-outage.svg",
+    "spec/figures/proximity-outage.png",
+    "spec/figures/proximity-mute.svg",
+    "spec/figures/proximity-mute.png",
+    "spec/figures/proximity-admin.svg",
+    "spec/figures/proximity-admin.png",
+    "spec/figures/proximity-tick.svg",
+    "spec/figures/proximity-tick.png",
+    "spec/figures/proximity-wrap.svg",
+    "spec/figures/proximity-wrap.png",
+    "spec/figures/hazard-approach.svg",
+    "spec/figures/hazard-approach.png",
+    "spec/figures/hazard-caution.svg",
+    "spec/figures/hazard-caution.png",
+    "spec/figures/hazard-mute.svg",
+    "spec/figures/hazard-mute.png",
+    "spec/figures/hazard-outage.svg",
+    "spec/figures/hazard-outage.png",
 ]
 
 GUIDELINE_SHA256 = "3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf"
@@ -357,6 +379,8 @@ def main() -> None:
         fail("verify.sh does not look up PATH tools")
     if "scripts/check_ledger.py" not in verify:
         fail("verify.sh does not run the ledger check")
+    if "scripts/check_figures.py" not in verify:
+        fail("verify.sh does not run the figure check")
 
     patterns = gitignore_patterns()
     for needed in ("artifacts/", "states/", "decisions.tsv"):

@@ -74,6 +74,8 @@
 
 `acquired_at` は公開欄に置かない。壊した変種だけが `plaintext_lat`、`plaintext_lon`、`plaintext_name` を足す。
 
+![admin_cannot_read payload_fields](figures/proximity-admin.png)
+
 端末が出す観測は次のとおり。
 
 - 自船リンクは `ok` または `lost`
@@ -106,6 +108,8 @@
 
 送信者は、購読セルにいる他船と自分の仮名へ内容鍵を包む。受信者は自分宛ての包みだけを開ける。開けない文書は捨てる。
 
+![payload_fields admin_cannot_read](figures/proximity-wrap.png)
+
 ## 端末の周期
 
 時計は整数秒である。`tick` は次の順で動く。
@@ -117,6 +121,8 @@
 5. 受信できるなら他船を取り込む。
 6. 通信失敗なら失敗回数を 1 増やす。送信失敗と受信失敗が同じ tick でも 1 回である。
 7. 観測を返す。
+
+![send_period](figures/proximity-tick.png)
 
 公開の手順は次のとおり。
 
@@ -158,6 +164,12 @@
 警告は、表示でき、距離が 500 m 以下で、信頼が `trusted` で、自船が `lost` でないとき真である。どれか一隻でも警告なら、自船の警告は有効である。
 
 警告停止は警告音を止める操作の代わりである。停止後も、危険が続く間は警告有効と他船表示を残す。
+
+![warn_at_500 no_warn_beyond_500 display_1000](figures/proximity-distance.png)
+
+![own_outage peer_stale](figures/proximity-outage.png)
+
+![mute_keeps_display](figures/proximity-mute.png)
 
 ## 蓄積
 

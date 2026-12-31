@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">own_outage  peer_stale</text>
+<text class="small" x="24" y="64">own_outage FAIL_LIMIT=3 STALE_S=9 link=lost</text>
+<polygon points="96,120 68,110 68,130" fill="#1d4e89"/>
+<polygon points="184,120 212,110 212,130" fill="#1d4e89"/>
+<text class="small" x="230" y="126">display=false or trust=unreliable</text>
+<text class="small" x="24" y="180">peer_stale now-received_at>=9 trust=unreliable</text>
+<polygon points="96,230 68,220 68,240" fill="#1d4e89"/>
+<polygon points="184,230 212,220 212,240" fill="#1d4e89"/>
+<text class="small" x="230" y="236">trust=unreliable</text>
+<text class="id" x="24" y="280">FAIL_LIMIT=3 STALE_S=9</text>
+</svg>

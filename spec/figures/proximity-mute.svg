@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">mute_keeps_display</text>
+<text class="small" x="24" y="64">distance=400 m</text>
+<polygon points="96,130 68,120 68,140" fill="#1d4e89"/>
+<polygon points="204,130 232,120 232,140" fill="#1d4e89"/>
+<text class="small" x="250" y="136">warning_muted=true warning_active=true display=true</text>
+<text class="id" x="24" y="190">WARN_M=500</text>
+</svg>

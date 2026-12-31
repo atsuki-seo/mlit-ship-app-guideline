@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">outage_unless_preloaded</text>
+<text class="small" x="24" y="68">FAIL_LIMIT=3 STALE_S=9</text>
+<text class="small" x="24" y="100">preload covers own and 500 m lookahead link=ok</text>
+<text class="small" x="24" y="132">no preload link=lost warning_active kept</text>
+<polygon points="96,200 68,190 68,210" fill="#1d4e89"/>
+<polygon data-shape="island" points="171.5,206.0 179.0,186.5 195.5,179.0 213.5,183.5 227.0,197.0 222.5,213.5 203.0,219.5 182.0,215.0" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<text class="small" x="250" y="206">approach display continues</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="210" viewBox="0 0 820 210">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">mute_keeps_hazard_display</text>
+<polygon points="96,120 68,110 68,130" fill="#1d4e89"/>
+<polygon data-shape="island" points="167.7,126.8 176.2,104.7 194.9,96.2 215.3,101.3 230.6,116.6 225.5,135.3 203.4,142.1 179.6,137.0" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<text class="small" x="250" y="126">warning_muted=true warning_active=true display_kept=true</text>
+<text class="id" x="24" y="180">LOOK_M=500</text>
+</svg>

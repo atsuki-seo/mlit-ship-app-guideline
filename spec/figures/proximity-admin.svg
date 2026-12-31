@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="250" viewBox="0 0 860 250">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">admin_cannot_read  payload_fields</text>
+<rect x="24" y="52" width="390" height="150" fill="#f4f7fb" stroke="#1d4e89"/>
+<rect x="434" y="52" width="390" height="150" fill="#fbf4f4" stroke="#b00020"/>
+<text class="small" x="40" y="78">public / admin_view</text>
+<text class="small" x="40" y="108">cell pseudonym public_key</text>
+<text class="small" x="40" y="132">ciphertext wrapped_keys updated_at</text>
+<text class="small" x="40" y="164">admin_cannot_read</text>
+<text class="small" x="450" y="78">absent from admin_view</text>
+<text class="small" x="450" y="108">lat lon vessel_name acquired_at</text>
+<text class="small" x="450" y="140">payload_fields stay in ciphertext</text>
+<text class="small" x="450" y="164">pseudonym heading speed</text>
+<text class="id" x="24" y="228">wrapped_keys voyage-own voyage-other</text>
+</svg>

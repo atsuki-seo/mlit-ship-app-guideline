@@ -32,6 +32,8 @@ else
   PROVERIF_BIN="$(command -v proverif)"
 fi
 
+need_cmd rsvg-convert
+
 run_tlc() {
   if command -v tlc >/dev/null 2>&1; then
     tlc "$@"
@@ -128,6 +130,9 @@ echo "== clause ledger =="
 
 echo "== repository layout =="
 "$PY" scripts/check_repo.py
+
+echo "== figures =="
+"$PY" scripts/check_figures.py
 
 if command -v statechart >/dev/null 2>&1 || [[ -n "${STATECHART:-}" ]]; then
   echo "== statechart =="

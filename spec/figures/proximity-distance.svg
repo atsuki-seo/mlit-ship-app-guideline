@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">warn_at_500  no_warn_beyond_500  display_1000</text>
+<circle cx="250" cy="250" r="170" fill="none" stroke="#666666" stroke-dasharray="6 4"/>
+<circle cx="250" cy="250" r="85" fill="none" stroke="#b00020" stroke-width="2"/>
+<polygon points="266,250 238,240 238,260" fill="#1d4e89"/>
+<text class="small" x="232" y="278">own</text>
+<polygon points="319,250 347,240 347,260" fill="#1d4e89"/>
+<text class="small" x="360" y="246">500 m warn_at_500 warning_active=true</text>
+<polygon points="294,330 322,320 322,340" fill="#1d4e89"/>
+<text class="small" x="360" y="372">800 m no_warn_beyond_500 warning_active=false display=true</text>
+<polygon points="234,80 262,70 262,90" fill="#1d4e89"/>
+<text class="small" x="280" y="70">1000 m display_1000 display=true heading shown</text>
+<text class="id" x="24" y="470">WARN_M=500 DISPLAY_M=1000</text>
+</svg>

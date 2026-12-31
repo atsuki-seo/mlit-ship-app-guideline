@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="350" viewBox="0 0 820 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">caution_on_enter  no_caution_before_enter</text>
+<rect data-shape="caution" x="280" y="90" width="90" height="90" fill="#efe3a1" stroke="#b8860b" stroke-width="3"/>
+<polygon points="266,135 238,125 238,145" fill="#1d4e89"/>
+<text class="small" x="24" y="100">caution_on_enter west-1 m entered=false</text>
+<polygon points="296,180 268,170 268,190" fill="#1d4e89"/>
+<text class="small" x="390" y="186">boundary entered=true caution_alert=true</text>
+<polygon points="216,250 188,240 188,260" fill="#1d4e89"/>
+<text class="small" x="24" y="280">no_caution_before_enter west-5 m entered=false</text>
+<text class="id" x="24" y="320">boundary inclusive no 50 m lookahead</text>
+</svg>

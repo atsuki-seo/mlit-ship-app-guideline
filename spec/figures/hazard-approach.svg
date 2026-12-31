@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="390" viewBox="0 0 870 390">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Noto Sans CJK JP, sans-serif;font-size:14px;fill:#111111}.small{font-size:12px}.id{font-size:12px;fill:#222222}</style>
+<text class="id" x="24" y="32">warn_ahead_500  no_warn_abeam_400  no_warn_astern_400  no_warn_ahead_501</text>
+<rect x="20" y="50" width="200" height="290" fill="#f7f7f7" stroke="#cccccc"/>
+<text class="id" x="30" y="74">warn_ahead_500</text>
+<polygon points="78,200 50,190 50,210" fill="#1d4e89"/>
+<polygon data-shape="island" points="140.6,205.8 147.8,187.0 163.7,179.8 181.0,184.2 193.9,197.1 189.6,213.0 170.9,218.7 150.7,214.4" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<line data-heading="east" x1="80" y1="200" x2="138" y2="200" stroke="#b00020"/>
+<text class="small" x="88" y="190">500 m</text>
+<text class="small" x="30" y="318">warning_active=true</text>
+<rect x="230" y="50" width="200" height="290" fill="#f7f7f7" stroke="#cccccc"/>
+<text class="id" x="240" y="74">no_warn_abeam_400</text>
+<polygon points="346,120 318,110 318,130" fill="#1d4e89"/>
+<polygon data-shape="island" points="302.6,245.8 309.8,227.0 325.7,219.8 343.0,224.2 355.9,237.1 351.6,253.0 332.9,258.7 312.7,254.4" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<line data-heading="east" x1="330" y1="138" x2="330" y2="210" stroke="#b00020"/>
+<text class="small" x="338" y="180">400 m</text>
+<text class="small" x="240" y="318">warning_active=false</text>
+<rect x="440" y="50" width="200" height="290" fill="#f7f7f7" stroke="#cccccc"/>
+<text class="id" x="450" y="74">no_warn_astern_400</text>
+<polygon data-shape="island" points="464.6,205.8 471.8,187.0 487.7,179.8 505.0,184.2 517.9,197.1 513.6,213.0 494.9,218.7 474.7,214.4" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<polygon points="614,200 586,190 586,210" fill="#1d4e89"/>
+<line data-heading="east" x1="522" y1="200" x2="580" y2="200" stroke="#b00020"/>
+<text class="small" x="530" y="190">400 m</text>
+<text class="small" x="450" y="318">warning_active=false</text>
+<rect x="650" y="50" width="200" height="290" fill="#f7f7f7" stroke="#cccccc"/>
+<text class="id" x="660" y="74">no_warn_ahead_501</text>
+<polygon points="708,200 680,190 680,210" fill="#1d4e89"/>
+<polygon data-shape="island" points="770.6,205.8 777.8,187.0 793.7,179.8 811.0,184.2 823.9,197.1 819.6,213.0 800.9,218.7 780.7,214.4" fill="#c2b280" stroke="#2f6b3a" stroke-width="6"/>
+<line data-heading="east" x1="710" y1="200" x2="768" y2="200" stroke="#b00020"/>
+<text class="small" x="718" y="190">501 m</text>
+<text class="small" x="660" y="318">warning_active=false</text>
+<text class="id" x="24" y="368">LOOK_M=500 heading_deg boundary projection>0</text>
+</svg>

@@ -88,6 +88,8 @@
 
 警告は接近が続く間、継続する。音と振動は継続して併用する。
 
+![warn_ahead_500 no_warn_abeam_400 no_warn_astern_400 no_warn_ahead_501](figures/hazard-approach.png)
+
 ### 注意海域の進入
 
 `haz-2-caution-enter` に対応する。ポリゴンは `AreaKind.caution` である。
@@ -96,11 +98,15 @@
 
 注意喚起は入ったあとに出す。一度だけ音と振動を併用する。
 
+![caution_on_enter no_caution_before_enter](figures/hazard-caution.png)
+
 ### 表示と停止
 
 接近中の危険海域は赤系で強調し、危険の種類を示す。進入中の注意海域は橙・黄系で強調し、注意の種類を示す。
 
 `haz-3-mute-keeps-display` に対応する。警告停止後も、接近が継続すると判定される間は表示を続ける。`display_kept` がそれを表す。
+
+![mute_keeps_hazard_display](figures/hazard-mute.png)
 
 ### 通信途絶と先読み
 
@@ -109,6 +115,8 @@
 `haz-5-preloaded-ok` に対応する。危険海域情報と注意海域情報を先読み済みのカバレッジ多角形があり、自船位置と 500 m 見通し先がその内側にとどまるときは、途絶表示を省略してよい。進行方向の見通しが使えないときは、自船から東西南北 500 m の点がカバレッジ内にあることを見る。`preload_covers` が真のとき `link` は `ok` のままにできる。
 
 先読み判定で進行方向の見通し先は、速さと向きがあるとき境界距離 500 m 先の点とする。導出は [導出要求](decisions.md) の `haz-preload-lookahead` である。
+
+![outage_unless_preloaded](figures/hazard-outage.png)
 
 ### 網羅でないこと
 
