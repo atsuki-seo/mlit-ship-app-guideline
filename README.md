@@ -31,6 +31,7 @@
 現状定義している仕様は以下の通りである。
 
 - [他船接近警告 Profile](spec/proximity-warning.md)
+- [危険海域警告 Profile](spec/hazard-area-warning.md)
 
 ## Repository
 

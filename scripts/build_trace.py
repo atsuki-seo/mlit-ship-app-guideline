@@ -14,6 +14,11 @@ from trace_records import TRACE
 OUT_JSON = ROOT / "spec" / "trace.json"
 OUT_MD = ROOT / "spec" / "trace.md"
 
+PROFILE_TITLES = {
+    "proximity-warning": "他船接近警告",
+    "hazard-area-warning": "危険海域警告",
+}
+
 
 def fail(message: str) -> None:
     print(message, file=sys.stderr)
@@ -33,7 +38,7 @@ def main() -> None:
         if row["spec_status"] in {"covered", "partial"} and row["id"] not in traced:
             fail("covered clause missing from trace: " + row["id"])
         if row["spec_status"] in {"unspecified", "informative"} and row["id"] in traced:
-            fail("unspecified or informative clause appears in proximity-warning trace: " + row["id"])
+            fail("unspecified or informative clause appears in trace: " + row["id"])
 
     reverse = []
     for clause in CLAUSES:
@@ -47,8 +52,9 @@ def main() -> None:
             }
         )
 
+    profiles = sorted({row["profile"] for row in TRACE})
     payload = {
-        "profile": "proximity-warning",
+        "profiles": profiles,
         "forward": TRACE,
         "reverse": reverse,
         "unspecified_count": sum(1 for row in CLAUSES if row["spec_status"] == "unspecified"),
@@ -58,24 +64,32 @@ def main() -> None:
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
     lines = [
-        "# 他船接近警告の追跡",
+        "# 条項追跡",
         "",
         "この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。",
         "導出要求はガイドラインが数値や手順を書いていない項目である。",
         "",
-        "## 条項から仕様",
-        "",
-        "| 条項 | 種類 | Profile | 仕様の位置 | 要求 | 試験 |",
-        "| --- | --- | --- | --- | --- | --- |",
     ]
-    for row in TRACE:
-        tests = ", ".join(row["tests"]) if row["tests"] else "なし"
-        lines.append(
-            f"| `{row['clause_id']}` | {row['kind']} | {row['profile']} | {row['spec_anchor']} | {row['requirement']} | {tests} |"
+    for profile in profiles:
+        title = PROFILE_TITLES.get(profile, profile)
+        rows = [row for row in TRACE if row["profile"] == profile]
+        lines.extend(
+            [
+                f"## {title}（条項から仕様）",
+                "",
+                "| 条項 | 種類 | Profile | 仕様の位置 | 要求 | 試験 |",
+                "| --- | --- | --- | --- | --- | --- |",
+            ]
         )
+        for row in rows:
+            tests = ", ".join(row["tests"]) if row["tests"] else "なし"
+            lines.append(
+                f"| `{row['clause_id']}` | {row['kind']} | {row['profile']} | {row['spec_anchor']} | {row['requirement']} | {tests} |"
+            )
+        lines.append("")
+
     lines.extend(
         [
-            "",
             "## 仕様から条項",
             "",
             "| 条項 | 仕様の状態 | Profile |",
@@ -84,8 +98,8 @@ def main() -> None:
     )
     for row in reverse:
         if row["spec_status"] in {"covered", "partial"}:
-            profiles = ", ".join(row["profiles"]) if row["profiles"] else "なし"
-            lines.append(f"| `{row['clause_id']}` | {row['spec_status']} | {profiles} |")
+            profile_list = ", ".join(row["profiles"]) if row["profiles"] else "なし"
+            lines.append(f"| `{row['clause_id']}` | {row['spec_status']} | {profile_list} |")
     lines.extend(
         [
             "",

@@ -1,9 +1,29 @@
-# 他船接近警告の追跡
+# 条項追跡
 
 この文書は規範 Profile と条項台帳の対応である。引用本文は `citations/clauses.md` にある。
 導出要求はガイドラインが数値や手順を書いていない項目である。
 
-## 条項から仕様
+## 危険海域警告（条項から仕様）
+
+| 条項 | 種類 | Profile | 仕様の位置 | 要求 | 試験 |
+| --- | --- | --- | --- | --- | --- |
+| `haz-1-warn-500` | direct | hazard-area-warning | 判定 | ポリゴン境界 500 m と進行方向見通しで危険海域に接近警告する | warn_ahead_500, no_warn_abeam_400, no_warn_astern_400, no_warn_ahead_501 |
+| `haz-2-caution-enter` | direct | hazard-area-warning | 判定 | 注意海域ポリゴンに入ったら注意喚起する | caution_on_enter, no_caution_before_enter |
+| `haz-3-methods` | direct | hazard-area-warning | 判定 | 接近警告と進入注意に音・振動・強調表示を用いる | hazard_shows_type_red, caution_shows_type_warm, mute_keeps_hazard_display |
+| `haz-3-mute-keeps-display` | direct | hazard-area-warning | 判定 | 警告停止後も接近が続く間は表示を続ける | mute_keeps_hazard_display |
+| `haz-3-warn-sound` | direct | hazard-area-warning | 判定 | 接近中は継続して音と振動を併用する | warn_ahead_500 |
+| `haz-3-warn-display` | direct | hazard-area-warning | データ | 危険種類と赤系強調を表示する | hazard_shows_type_red |
+| `haz-3-caution-sound` | direct | hazard-area-warning | 判定 | 注意は一度音と振動 | caution_on_enter |
+| `haz-3-caution-display` | direct | hazard-area-warning | データ | 注意種類と橙黄系強調を表示する | caution_shows_type_warm |
+| `haz-5-show-outage` | direct | hazard-area-warning | 判定 | 3 回または 9 秒で途絶を表示する | outage_unless_preloaded |
+| `haz-5-preloaded-ok` | direct | hazard-area-warning | 判定 | 先読みカバレッジ内では途絶表示を省略できる | outage_unless_preloaded |
+| `iss-3-terms-g` | derived | hazard-area-warning | 判定 | catalog_incomplete で網羅でない旨を示す | なし |
+| `haz-1-warn-500` | derived | hazard-area-warning | 判定 | 境界距離 500 m と最近境界点の進行方向射影が正で警告する | warn_ahead_500, no_warn_abeam_400, no_warn_astern_400 |
+| `haz-1-warn-500` | derived | hazard-area-warning | 既決制約 | 進行方向は GPS の heading_deg を使う。1.0 ノット未満は境界 500 m 以内で警告する | warn_ahead_500 |
+| `haz-2-caution-enter` | derived | hazard-area-warning | 判定 | 注意海域の境界上も進入とみなす | caution_on_enter |
+| `haz-5-preloaded-ok` | derived | hazard-area-warning | 判定 | 先読み例外は自船と 500 m 見通し先がカバレッジ内のとき | outage_unless_preloaded |
+
+## 他船接近警告（条項から仕様）
 
 | 条項 | 種類 | Profile | 仕様の位置 | 要求 | 試験 |
 | --- | --- | --- | --- | --- | --- |
@@ -49,13 +69,24 @@
 | `prox-8a-show-outage` | covered | proximity-warning |
 | `prox-8a-hide-or-mark` | covered | proximity-warning |
 | `prox-8b-peer-stale` | covered | proximity-warning |
+| `haz-1-warn-500` | covered | hazard-area-warning |
+| `haz-2-caution-enter` | covered | hazard-area-warning |
+| `haz-3-methods` | covered | hazard-area-warning |
+| `haz-3-mute-keeps-display` | covered | hazard-area-warning |
+| `haz-3-warn-sound` | partial | hazard-area-warning |
+| `haz-3-warn-display` | partial | hazard-area-warning |
+| `haz-3-caution-sound` | partial | hazard-area-warning |
+| `haz-3-caution-display` | partial | hazard-area-warning |
+| `haz-5-show-outage` | covered | hazard-area-warning |
+| `haz-5-preloaded-ok` | covered | hazard-area-warning |
 | `iss-2-personal-def` | partial | proximity-warning |
 | `iss-3-terms-f` | partial | proximity-warning |
+| `iss-3-terms-g` | partial | hazard-area-warning |
 | `iss-5-store-desirable` | partial | proximity-warning |
 
 ## 未仕様
 
-未仕様の条項は 55 件である。
+未仕様の条項は 44 件である。
 
 | 条項 | 仕様の状態 |
 | --- | --- |
@@ -73,18 +104,8 @@
 | `prox-3-ais-style-visibility` | unspecified |
 | `prox-4-sound-vibrate` | unspecified |
 | `prox-4-screen-red` | unspecified |
-| `haz-1-warn-500` | unspecified |
-| `haz-2-caution-enter` | unspecified |
-| `haz-3-methods` | unspecified |
-| `haz-3-mute-keeps-display` | unspecified |
-| `haz-3-warn-sound` | unspecified |
-| `haz-3-warn-display` | unspecified |
-| `haz-3-caution-sound` | unspecified |
-| `haz-3-caution-display` | unspecified |
 | `haz-4-collect-hazard` | unspecified |
 | `haz-4-collect-caution` | unspecified |
-| `haz-5-show-outage` | unspecified |
-| `haz-5-preloaded-ok` | unspecified |
 | `nav-1-refer-sources` | unspecified |
 | `nav-2-overlay` | unspecified |
 | `nav-3-route-no-block` | unspecified |
@@ -111,7 +132,6 @@
 | `iss-3-terms-c` | unspecified |
 | `iss-3-terms-d` | unspecified |
 | `iss-3-terms-e` | unspecified |
-| `iss-3-terms-g` | unspecified |
 | `iss-4-map-tos` | unspecified |
 | `iss-4-chart-permit` | unspecified |
 

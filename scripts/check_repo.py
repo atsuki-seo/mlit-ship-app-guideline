@@ -23,17 +23,21 @@ REQUIRED = [
     "citations/figures/other-info.png",
     "citations/figures/emergency-contact.png",
     "spec/proximity-warning.md",
+    "spec/hazard-area-warning.md",
     "spec/trace.json",
     "spec/trace.md",
     "spec/decisions.md",
     "formal/Proximity.tla",
     "formal/wrap.pv",
     "src/proximity_spec/core.py",
+    "src/proximity_spec/hazard.py",
+    "src/proximity_spec/hazard_scenarios.py",
     "src/proximity_spec/ports.py",
     "src/proximity_warn/adapters/memory.py",
     "src/proximity_warn/adapters/firestore.py",
     "src/proximity_warn/adapters/scripted_position.py",
     "tests/test_conformance.py",
+    "tests/test_hazard_scenarios.py",
     "scripts/verify.sh",
     "scripts/check_ledger.py",
     "docs/experiments.md",
@@ -73,6 +77,19 @@ SCENARIOS = [
     "peer_stale",
     "payload_fields",
     "admin_cannot_read",
+]
+HAZARD_MARKERS = ["haz-1-warn-500", "warn_ahead_500", "no_warn_abeam_400"]
+HAZARD_SCENARIOS = [
+    "warn_ahead_500",
+    "no_warn_abeam_400",
+    "no_warn_astern_400",
+    "no_warn_ahead_501",
+    "caution_on_enter",
+    "no_caution_before_enter",
+    "mute_keeps_hazard_display",
+    "hazard_shows_type_red",
+    "caution_shows_type_warm",
+    "outage_unless_preloaded",
 ]
 DECIDED = [
     ("公開文の言語", "日本語"),
@@ -174,12 +191,13 @@ def main() -> None:
     if "現状定義している仕様は以下の通りである。" not in spec_section:
         fail("README Spec missing currently defined lead")
     if "](spec/proximity-warning.md)" not in spec_section:
-        fail("README Spec missing Profile link")
+        fail("README Spec missing proximity Profile link")
+    if "](spec/hazard-area-warning.md)" not in spec_section:
+        fail("README Spec missing hazard Profile link")
     if "](citations/" in spec_section or "](docs/" in spec_section:
         fail("README Spec still lists citations or references")
     if "scripts/verify.sh" in readme or "FIRESTORE_EMULATOR_HOST" in readme:
         fail("README still has Quick Start how-to")
-
     spec = (ROOT / "spec/proximity-warning.md").read_text()
     citations = (ROOT / "citations/guideline.md").read_text()
     clauses_md = (ROOT / "citations/clauses.md").read_text()
@@ -268,6 +286,7 @@ def main() -> None:
     public_docs = [
         ROOT / "README.md",
         ROOT / "spec/proximity-warning.md",
+        ROOT / "spec/hazard-area-warning.md",
         ROOT / "spec/trace.md",
         ROOT / "spec/decisions.md",
         ROOT / "docs/experiments.md",
@@ -292,6 +311,20 @@ def main() -> None:
     if "src/proximity_spec/" not in spec or "src/proximity_warn/" not in spec:
         fail("profile does not separate executable spec and reference implementation")
 
+    hazard = (ROOT / "spec/hazard-area-warning.md").read_text()
+    if "危険海域（浅瀬、岩礁、漁網、障害物がある海域）が少なくとも進行方向に見て５００ｍ以内に近づいた場合に警告を発すること。" in hazard:
+        fail("hazard profile quotes guideline; keep quotes in citations/")
+    for note in PROGRESS_NOTES:
+        if note in hazard:
+            fail("hazard profile still has progress notes")
+    for marker in HAZARD_MARKERS:
+        if marker not in hazard:
+            fail("hazard profile missing marker: " + marker)
+    for name in HAZARD_SCENARIOS:
+        if name not in hazard:
+            fail("hazard spec missing scenario: " + name)
+    if "src/proximity_spec/hazard.py" not in hazard:
+        fail("hazard profile does not name executable spec path")
     prefs = (ROOT / "docs/open-preferences.md").read_text()
     for item, value in DECIDED:
         if item not in prefs or value not in prefs:
@@ -317,7 +350,9 @@ def main() -> None:
     if leaked:
         fail("public candidate still has generated or judgment files: " + ", ".join(leaked))
     if "spec/proximity-warning.md" not in public:
-        fail("public candidate missing normative profile")
+        fail("public candidate missing proximity profile")
+    if "spec/hazard-area-warning.md" not in public:
+        fail("public candidate missing hazard profile")
     if "citations/clauses.json" not in public:
         fail("public candidate missing clause ledger")
 
@@ -332,9 +367,12 @@ def main() -> None:
 
     sys.path.insert(0, str(ROOT / "src"))
     from proximity_warn.scenarios import SCENARIOS as runtime_scenarios
+    from proximity_spec.hazard_scenarios import SCENARIOS as hazard_runtime
 
     if sorted(runtime_scenarios) != sorted(SCENARIOS):
-        fail("scenario names drifted from the spec list")
+        fail("proximity scenario names drifted from the spec list")
+    if sorted(hazard_runtime) != sorted(HAZARD_SCENARIOS):
+        fail("hazard scenario names drifted from the spec list")
 
     print("CHECK_REPO_OK")
     print("public_files", len(public))

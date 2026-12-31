@@ -1,5 +1,8 @@
 {
-  "profile": "proximity-warning",
+  "profiles": [
+    "hazard-area-warning",
+    "proximity-warning"
+  ],
   "forward": [
     {
       "clause_id": "prox-1a-warn-500",
@@ -274,6 +277,197 @@
       "tla": [],
       "proverif": [],
       "decision": "ガイドラインは一定期間とだけ書く。183 日は導出要求である。参照実装の保管庫は端末側の暗号文である。"
+    },
+    {
+      "clause_id": "haz-1-warn-500",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "ポリゴン境界 500 m と進行方向見通しで危険海域に接近警告する",
+      "tests": [
+        "warn_ahead_500",
+        "no_warn_abeam_400",
+        "no_warn_astern_400",
+        "no_warn_ahead_501"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-2-caution-enter",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "注意海域ポリゴンに入ったら注意喚起する",
+      "tests": [
+        "caution_on_enter",
+        "no_caution_before_enter"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-methods",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "接近警告と進入注意に音・振動・強調表示を用いる",
+      "tests": [
+        "hazard_shows_type_red",
+        "caution_shows_type_warm",
+        "mute_keeps_hazard_display"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-mute-keeps-display",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "警告停止後も接近が続く間は表示を続ける",
+      "tests": [
+        "mute_keeps_hazard_display"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-warn-sound",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "接近中は継続して音と振動を併用する",
+      "tests": [
+        "warn_ahead_500"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-warn-display",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "データ",
+      "requirement": "危険種類と赤系強調を表示する",
+      "tests": [
+        "hazard_shows_type_red"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-caution-sound",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "注意は一度音と振動",
+      "tests": [
+        "caution_on_enter"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-3-caution-display",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "データ",
+      "requirement": "注意種類と橙黄系強調を表示する",
+      "tests": [
+        "caution_shows_type_warm"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-5-show-outage",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "3 回または 9 秒で途絶を表示する",
+      "tests": [
+        "outage_unless_preloaded"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "haz-5-preloaded-ok",
+      "kind": "direct",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "先読みカバレッジ内では途絶表示を省略できる",
+      "tests": [
+        "outage_unless_preloaded"
+      ],
+      "tla": [],
+      "proverif": []
+    },
+    {
+      "clause_id": "iss-3-terms-g",
+      "kind": "derived",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "catalog_incomplete で網羅でない旨を示す",
+      "tests": [],
+      "tla": [],
+      "proverif": [],
+      "decision": "利用規約 G は運用者向けの記載要求である。端末がカタログの非網羅を示すことは導出要求である。"
+    },
+    {
+      "clause_id": "haz-1-warn-500",
+      "kind": "derived",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "境界距離 500 m と最近境界点の進行方向射影が正で警告する",
+      "tests": [
+        "warn_ahead_500",
+        "no_warn_abeam_400",
+        "no_warn_astern_400"
+      ],
+      "tla": [],
+      "proverif": [],
+      "decision": "ガイドラインの図は半径円でも幅付き帯でもない。進行方向に見て 500 m の幾何は導出要求である。"
+    },
+    {
+      "clause_id": "haz-1-warn-500",
+      "kind": "derived",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "既決制約",
+      "requirement": "進行方向は GPS の heading_deg を使う。1.0 ノット未満は境界 500 m 以内で警告する",
+      "tests": [
+        "warn_ahead_500"
+      ],
+      "tla": [],
+      "proverif": [],
+      "decision": "ガイドラインは危険海域警告の針路の取り方と低速時を書いていない。"
+    },
+    {
+      "clause_id": "haz-2-caution-enter",
+      "kind": "derived",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "注意海域の境界上も進入とみなす",
+      "tests": [
+        "caution_on_enter"
+      ],
+      "tla": [],
+      "proverif": [],
+      "decision": "ガイドラインは境界を進入に含むかを書いていない。"
+    },
+    {
+      "clause_id": "haz-5-preloaded-ok",
+      "kind": "derived",
+      "profile": "hazard-area-warning",
+      "spec_anchor": "判定",
+      "requirement": "先読み例外は自船と 500 m 見通し先がカバレッジ内のとき",
+      "tests": [
+        "outage_unless_preloaded"
+      ],
+      "tla": [],
+      "proverif": [],
+      "decision": "ガイドラインは先読み済み海域の覆域の切り方を書いていない。"
     }
   ],
   "reverse": [
@@ -691,9 +885,11 @@
     },
     {
       "clause_id": "haz-1-warn-500",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 3
     },
     {
       "clause_id": "haz-1-reason",
@@ -703,9 +899,11 @@
     },
     {
       "clause_id": "haz-2-caution-enter",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 2
     },
     {
       "clause_id": "haz-2-reason",
@@ -715,39 +913,51 @@
     },
     {
       "clause_id": "haz-3-methods",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-3-mute-keeps-display",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-3-warn-sound",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "partial",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-3-warn-display",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "partial",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-3-caution-sound",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "partial",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-3-caution-display",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "partial",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-4-collect-hazard",
@@ -763,15 +973,19 @@
     },
     {
       "clause_id": "haz-5-show-outage",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "haz-5-preloaded-ok",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "covered",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 2
     },
     {
       "clause_id": "nav-1-refer-sources",
@@ -1061,9 +1275,11 @@
     },
     {
       "clause_id": "iss-3-terms-g",
-      "spec_status": "unspecified",
-      "profiles": [],
-      "trace_rows": 0
+      "spec_status": "partial",
+      "profiles": [
+        "hazard-area-warning"
+      ],
+      "trace_rows": 1
     },
     {
       "clause_id": "iss-4-map-tos",
@@ -1092,7 +1308,7 @@
       "trace_rows": 1
     }
   ],
-  "unspecified_count": 55,
-  "covered_count": 16,
-  "partial_count": 4
+  "unspecified_count": 44,
+  "covered_count": 22,
+  "partial_count": 9
 }
