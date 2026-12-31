@@ -33,11 +33,13 @@ REQUIRED = [
 GUIDELINE_SHA256 = "3a5e9e6964e7a2be33801e0a080dd1b33221ace9386d86850b602dfd755d76bf"
 
 README_HEADINGS = [
-    "## Scope",
     "## Spec",
-    "## Quick Start",
     "## License",
     "## Attribution",
+]
+README_FORBIDDEN_HEADINGS = [
+    "## Scope",
+    "## Quick Start",
 ]
 
 CLAUSES = ["①A", "③", "④", "⑤", "⑥", "⑦", "⑧A", "⑧B", "蓄積", "秘匿"]
@@ -115,9 +117,32 @@ def main() -> None:
         positions.append(index)
     if positions != sorted(positions):
         fail("README headings are out of order")
-    for phrase in OUT_OF_SCOPE:
-        if phrase not in readme:
-            fail("README missing out-of-scope phrase: " + phrase)
+    for heading in README_FORBIDDEN_HEADINGS:
+        if heading in readme:
+            fail("README still has heading: " + heading)
+    if "Living Standard" not in readme:
+        fail("README missing Living Standard")
+    if "非公式" not in readme:
+        fail("README missing unofficial Living Standard")
+    if "加工していない" not in readme:
+        fail("README missing unmodified PDF source")
+    if "判定方法A" not in readme or "他船接近警告 Profile" not in readme:
+        fail("README missing current normative Profile")
+    abstract = readme.split("## Spec", 1)[0]
+    if "](spec/proximity-warning.md)" not in abstract and 'href="spec/proximity-warning.md"' not in abstract:
+        fail("README abstract missing Profile link")
+    if "他船接近警告 Profile" not in abstract:
+        fail("README abstract missing Profile name")
+    spec_section = readme.split("## Spec", 1)[1].split("## License", 1)[0]
+    profile_at = spec_section.find("](spec/proximity-warning.md)")
+    citations_at = spec_section.find("](citations/")
+    docs_at = spec_section.find("](docs/")
+    if profile_at < 0 or citations_at < 0 or docs_at < 0:
+        fail("README Spec missing Profile, citations, or references")
+    if not (profile_at < citations_at < docs_at):
+        fail("README Spec does not put the normative Profile before informative citations and references")
+    if "scripts/verify.sh" in readme or "FIRESTORE_EMULATOR_HOST" in readme:
+        fail("README still has Quick Start how-to")
 
     spec = (ROOT / "spec/proximity-warning.md").read_text()
     citations = (ROOT / "citations/guideline.md").read_text()
@@ -173,7 +198,13 @@ def main() -> None:
         "その他情報提供",
         "緊急連絡",
         "](spec/proximity-warning.md)",
+        'href="spec/proximity-warning.md"',
+        ">他船接近警告 Profile</a>",
         "](citations/guideline.md)",
+        "](citations/mlit-guideline.pdf)",
+        "](docs/experiments.md)",
+        "](docs/open-preferences.md)",
+        "](docs/out-of-conformance.md)",
     ):
         if needle not in readme:
             fail("README missing landing requirement: " + needle)
@@ -194,6 +225,9 @@ def main() -> None:
         figure = ROOT / "citations/figures" / name
         if figure.stat().st_size < 10000:
             fail("extracted figure is too small: " + name)
+    for phrase in OUT_OF_SCOPE:
+        if phrase not in spec:
+            fail("profile missing out-of-scope phrase: " + phrase)
     for clause in CLAUSES:
         if clause not in spec:
             fail("spec missing clause: " + clause)
