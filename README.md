@@ -2,6 +2,8 @@
 
 <p align="center">判定方法Aによる他船接近警告の規範仕様。規範本文は <a href="spec/proximity-warning.md">spec/proximity-warning.md</a> である。</p>
 
+<div align="center">
+
 | 他船接近警告 | 危険海域警告 |
 | :---: | :---: |
 | <img src="citations/figures/proximity-warning.png" alt="他船接近警告" width="200" /> | <img src="citations/figures/hazard-area-warning.png" alt="危険海域警告" width="200" /> |
@@ -13,6 +15,8 @@
 | その他情報提供 | 緊急連絡 |
 | :---: | :---: |
 | <img src="citations/figures/other-info.png" alt="その他情報提供" width="200" /> | <img src="citations/figures/emergency-contact.png" alt="緊急連絡" width="200" /> |
+
+</div>
 
 ## Scope
 

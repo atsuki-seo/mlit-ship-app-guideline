@@ -166,6 +166,7 @@ def main() -> None:
         'src="citations/figures/other-info.png"',
         'src="citations/figures/emergency-contact.png"',
         'width="200"',
+        '<div align="center">',
         "他船接近警告",
         "危険海域警告",
         "航行支援情報提供",
