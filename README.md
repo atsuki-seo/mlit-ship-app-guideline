@@ -1,6 +1,6 @@
 <h1 align="center">船舶スマートフォンアプリ指針の仕様リポジトリ</h1>
 
-<p align="center">国土交通省海事局ガイドラインの非公式 Living Standard である。正本は加工していない <a href="citations/mlit-guideline.pdf">citations/mlit-guideline.pdf</a> である。いま規範があるのは判定方法Aの <a href="spec/proximity-warning.md">他船接近警告 Profile</a> である。</p>
+<p align="center">国土交通省海事局ガイドラインの非公式 Living Standard である。現状定義しているのは判定方法Aの <a href="spec/proximity-warning.md">他船接近警告 Profile</a> である。</p>
 
 <div align="center">
 
@@ -20,20 +20,9 @@
 
 ## Spec
 
-規範は次である。
+現状定義している仕様は以下の通りである。
 
 - [他船接近警告 Profile](spec/proximity-warning.md)
-
-引用は参考である。
-
-- [citations/mlit-guideline.pdf](citations/mlit-guideline.pdf)
-- [citations/guideline.md](citations/guideline.md)
-
-参考は次である。
-
-- [docs/experiments.md](docs/experiments.md)
-- [docs/open-preferences.md](docs/open-preferences.md)
-- [docs/out-of-conformance.md](docs/out-of-conformance.md)
 
 ## License
 

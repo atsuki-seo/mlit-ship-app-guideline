@@ -124,23 +124,26 @@ def main() -> None:
         fail("README missing Living Standard")
     if "非公式" not in readme:
         fail("README missing unofficial Living Standard")
-    if "加工していない" not in readme:
-        fail("README missing unmodified PDF source")
     if "判定方法A" not in readme or "他船接近警告 Profile" not in readme:
-        fail("README missing current normative Profile")
+        fail("README missing current Profile")
+    if "現状定義している" not in readme:
+        fail("README missing currently defined wording")
+    if "規範" in readme:
+        fail("README still uses normative jargon")
     abstract = readme.split("## Spec", 1)[0]
     if "](spec/proximity-warning.md)" not in abstract and 'href="spec/proximity-warning.md"' not in abstract:
         fail("README abstract missing Profile link")
     if "他船接近警告 Profile" not in abstract:
         fail("README abstract missing Profile name")
+    if "正本は" in abstract or "加工していない" in abstract:
+        fail("README abstract still explains the PDF source")
     spec_section = readme.split("## Spec", 1)[1].split("## License", 1)[0]
-    profile_at = spec_section.find("](spec/proximity-warning.md)")
-    citations_at = spec_section.find("](citations/")
-    docs_at = spec_section.find("](docs/")
-    if profile_at < 0 or citations_at < 0 or docs_at < 0:
-        fail("README Spec missing Profile, citations, or references")
-    if not (profile_at < citations_at < docs_at):
-        fail("README Spec does not put the normative Profile before informative citations and references")
+    if "現状定義している仕様は以下の通りである。" not in spec_section:
+        fail("README Spec missing currently defined lead")
+    if "](spec/proximity-warning.md)" not in spec_section:
+        fail("README Spec missing Profile link")
+    if "](citations/" in spec_section or "](docs/" in spec_section:
+        fail("README Spec still lists citations or references")
     if "scripts/verify.sh" in readme or "FIRESTORE_EMULATOR_HOST" in readme:
         fail("README still has Quick Start how-to")
 
@@ -176,8 +179,8 @@ def main() -> None:
         fail("LICENSE does not carve out the guideline PDF")
     if "CC0 の対象外" not in notice or "citations/mlit-guideline.pdf" not in notice:
         fail("NOTICE does not carve out the guideline PDF")
-    if "CC0" not in readme or "citations/mlit-guideline.pdf" not in readme:
-        fail("README missing license or bundled PDF")
+    if "CC0" not in readme or "](LICENSE)" not in readme:
+        fail("README missing license")
     for needle in (
         "https://www.mlit.go.jp/maritime/maritime_tk6_000019.html",
         "https://www.mlit.go.jp/common/001176064.pdf",
@@ -200,11 +203,7 @@ def main() -> None:
         "](spec/proximity-warning.md)",
         'href="spec/proximity-warning.md"',
         ">他船接近警告 Profile</a>",
-        "](citations/guideline.md)",
-        "](citations/mlit-guideline.pdf)",
-        "](docs/experiments.md)",
-        "](docs/open-preferences.md)",
-        "](docs/out-of-conformance.md)",
+        "現状定義している仕様は以下の通りである。",
     ):
         if needle not in readme:
             fail("README missing landing requirement: " + needle)
