@@ -198,19 +198,6 @@ def main() -> None:
         fail("README Spec still lists citations or references")
     if "scripts/verify.sh" in readme or "FIRESTORE_EMULATOR_HOST" in readme:
         fail("README still has Quick Start how-to")
-    for target in (
-        "citations/mlit-guideline.pdf",
-        "citations/clauses.md",
-        "citations/guideline.md",
-        "spec/trace.md",
-        "spec/decisions.md",
-        "docs/experiments.md",
-        "docs/open-preferences.md",
-        "tests/test_conformance.py",
-        "tests/test_hazard_scenarios.py",
-    ):
-        if ("](" + target + ")") not in readme:
-            fail("README missing repository link target: " + target)
 
     spec = (ROOT / "spec/proximity-warning.md").read_text()
     citations = (ROOT / "citations/guideline.md").read_text()

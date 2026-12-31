@@ -76,5 +76,5 @@ Profile を `spec/proximity-warning.md` に置く案と `spec/profiles/proximity
 
 測定値: Profile 内のパスがバッククォートだけの案では、Profile から citations、trace、decisions、experiments、tests には届かなかった。Profile を Markdown リンクにしたあとはそれらが 1 段。README の段数は変わらなかった。
 
-採用案は Repository のファイルリンクと Profile の Markdown リンクの組み合わせである。Spec 節を Profile のみに保つことと、README に verify 手順を書かないことは、どちらも未決の好みのまま残す。
+測定後、Repository の各項目へファイルリンクは置かないことにした。元の文で足りる。Profile 文書のパスは Markdown リンクのままである。Spec 節を Profile のみに保つことと、README に verify 手順を書かないことは、どちらも未決の好みのまま残す。
 

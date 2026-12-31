@@ -37,12 +37,12 @@
 
 公開文書と検証用コードの置き場は次のとおりである。
 
-- `citations/` はガイドライン PDF、条項索引、現行 Profile が使う抜き出し。[同梱 PDF](citations/mlit-guideline.pdf)、[条項索引](citations/clauses.md)、[抜き出し](citations/guideline.md)
-- `spec/` は定義している仕様を置く。[条項追跡](spec/trace.md)、[導出要求](spec/decisions.md)
-- `docs/` は実験記録と好みの記録を置く。[実験記録](docs/experiments.md)、[好みの記録](docs/open-preferences.md)
+- `citations/` はガイドライン PDF、条項索引、現行 Profile が使う抜き出し。
+- `spec/` は定義している仕様を置く。
+- `docs/` は実験記録と好みの記録を置く。
 - `formal/` は TLA+ と ProVerif の形式仕様を置く。
 - `src/` は実行可能仕様 `proximity_spec/` と参照実装 `proximity_warn/` を置く。
-- `tests/` は Profile の適合試験を置く。[他船接近の適合試験](tests/test_conformance.py)、[危険海域の適合試験](tests/test_hazard_scenarios.py)
+- `tests/` は Profile の適合試験を置く。
 - `scripts/` は台帳生成、リポジトリ検査、検証を置く。
 
 ## License
